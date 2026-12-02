@@ -62,16 +62,21 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <!-- Cloud Sync Status -->
-                <div id="sync-status" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700" title="สถานะการซิงก์ข้อมูลคลาวด์">
-                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                    <span id="sync-text" class="hidden sm:inline">กำลังเชื่อมต่อ...</span>
-                </div>
+                <!-- GitHub Cloud Sync Status Badge -->
+                <button onclick="openGithubModal()" id="sync-status" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" title="คลิกเพื่อตั้งค่าหรือซิงก์ฐานข้อมูล GitHub">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span id="sync-text" class="max-w-[120px] sm:max-w-none truncate">ยังไม่เชื่อม GitHub</span>
+                </button>
 
-                <!-- Sync / Export Modal -->
-                <button onclick="openBackupModal()" class="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5" title="ซิงก์ข้ามอุปกรณ์และสำรองข้อมูล">
-                    <i data-lucide="cloud-cog" class="w-4 h-4 text-indigo-500"></i>
-                    <span class="hidden lg:inline">ซิงก์ & ส่งออก</span>
+                <!-- Manual Force Save / Overwrite Button -->
+                <button onclick="pushToGithub(false)" id="quick-save-gh-btn" class="hidden sm:flex p-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition items-center gap-1.5 shadow-sm" title="บันทึกเขียนทับไฟล์บน GitHub ทันที">
+                    <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                    <span>บันทึกทับไฟล์</span>
+                </button>
+
+                <!-- GitHub DB & Backup Modal Trigger -->
+                <button onclick="openGithubModal()" class="p-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5" title="ตั้งค่าฐานข้อมูล GitHub และสำรองไฟล์">
+                    <i data-lucide="database" class="w-4 h-4 text-indigo-500"></i>
                 </button>
 
                 <!-- Theme Toggle -->
@@ -310,7 +315,6 @@
                             <option value="all">ทุกเดือน</option>
                         </select>
                     </div>
-
                     <div id="transaction-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
                         <!-- Rendered by JS -->
                     </div>
@@ -318,111 +322,91 @@
             </div>
         </div>
 
-        <!-- ==================== VIEW 3: PROP FIRM & DCA PORTFOLIO TRACKER ==================== -->
+        <!-- ==================== VIEW 3: PROP FIRM & DCA PORTFOLIO ==================== -->
         <div id="view-trading" class="app-view hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="candlestick-chart" class="w-5 h-5 text-indigo-500"></i>
-                        พอร์ตกองทุน (Prop Firm) & พอร์ตลงทุนระยะยาว (DCA)
+                        <i data-lucide="candlestick-chart" class="w-5 h-5 text-amber-500"></i>
+                        พอร์ต Prop Firm & การลงทุนระยะยาว (DCA Portfolio)
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">เทรดอย่างมีวินัยตามกฎความเสี่ยง และนำกำไรมาต่อยอดสินทรัพย์ระยะยาว</p>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="openPropModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i data-lucide="sliders" class="w-4 h-4"></i> อัปเดต Prop Firm
-                    </button>
-                    <button onclick="openDcaModal()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i> บันทึก DCA
-                    </button>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คุมวินัยความเสี่ยงในการสอบพอร์ต (FTMO / FundingPips) และนำกำไรมาต่อยอด DCA</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left: Prop Firm Tracker & Pre-Trade Checklist (6 cols) -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span id="prop-firm-name" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">FundingPips / FTMO</span>
-                                <h3 id="prop-stage-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1.5">Demo & เก็บสถิติระบบเทรด</h3>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">ยอดถอนกำไรสะสม (Payout)</p>
-                                <p id="prop-total-payout" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">฿0</p>
-                            </div>
+                <!-- Prop Firm Tracker (6 cols) -->
+                <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span id="prop-firm-name" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">FundingPips / FTMO</span>
+                            <h3 id="prop-stage-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-1.5">Demo & เก็บสถิติระบบเทรด</h3>
                         </div>
+                        <button onclick="openPropModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 transition">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> อัปเดตพอร์ต
+                        </button>
+                    </div>
 
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">ขนาดพอร์ต (Size)</p>
-                                <p id="prop-account-size" class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">$5,000</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Win Rate</p>
-                                <p id="prop-winrate" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0%</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Max Drawdown</p>
-                                <p id="prop-drawdown" class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">0%</p>
-                            </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">ขนาดพอร์ต</p>
+                            <p id="prop-account-size" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">$5,000</p>
                         </div>
-
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300">
-                            <span class="font-semibold">กติกาส่วนตัว:</span> <span id="prop-rule-note">ไม่ใช้เงินค่ากินอยู่มาจ่ายค่าสอบพอร์ต คุมความเสี่ยงไม่เกิน 1% ต่อไม้</span>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">Win Rate</p>
+                            <p id="prop-winrate" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">52%</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">Max DD</p>
+                            <p id="prop-drawdown" class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">3.2%</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">Payout รวม</p>
+                            <p id="prop-total-payout" class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">฿0</p>
                         </div>
                     </div>
 
-                    <!-- Pre-Trade Checklist (Anti-Tilt Guard) -->
-                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i>
-                                    เช็กลิสต์ก่อนกดเทรด (Pre-Trade Discipline)
-                                </h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">ต้องผ่านครบทุกข้อก่อนเปิดออเดอร์จริง</p>
-                            </div>
-                            <button onclick="resetTradeChecklist()" class="text-xs text-slate-400 hover:text-indigo-500">รีเซ็ต</button>
-                        </div>
+                    <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs text-slate-700 dark:text-slate-300">
+                        <strong>กฎเหล็กพอร์ต:</strong> <span id="prop-rule-note">-</span>
+                    </div>
 
-                        <div id="pretrade-list" class="space-y-2">
-                            <!-- Rendered by JS -->
+                    <!-- Pre-Trade Checklist -->
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> เช็กลิสต์ก่อนกดเทรด (Pre-Trade Discipline)
+                            </h4>
+                            <button onclick="resetTradeChecklist()" class="text-[11px] text-slate-400 hover:text-indigo-500 underline">รีเซ็ตเช็กลิสต์</button>
                         </div>
-                        <div id="pretrade-verdict" class="p-2.5 rounded-xl text-xs font-semibold text-center bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
-                            กรุณาเช็กความพร้อมให้ครบก่อนเข้าเทรด
-                        </div>
+                        <div id="pretrade-list" class="space-y-2"></div>
+                        <div id="pretrade-verdict" class="p-2.5 rounded-xl text-xs font-semibold text-center bg-amber-50 text-amber-700"></div>
                     </div>
                 </div>
 
-                <!-- Right: Long-Term DCA Portfolio Tracker (6 cols) -->
-                <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="flex items-start justify-between">
+                <!-- Long-Term DCA Portfolio (6 cols) -->
+                <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-start justify-between gap-2">
                         <div>
-                            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <i data-lucide="trending-up" class="w-5 h-5 text-amber-500"></i>
-                                พอร์ตสะสมระยะยาว (Long-Term DCA)
-                            </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">การถัวเฉลี่ยต้นทุนอย่างสม่ำเสมอ เพื่ออิสรภาพทางการเงินใน 5 ปี</p>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">พอร์ตสะสมระยะยาว (DCA Portfolio)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">เป้าหมายพอร์ตสะสม: <strong id="dca-goal-display" class="text-amber-600 dark:text-amber-400">฿100,000</strong></p>
                         </div>
-                        <div class="text-right">
-                            <p class="text-xs text-slate-500 dark:text-slate-400">เป้าหมาย 5 ปี</p>
-                            <p id="dca-goal-display" class="text-sm font-bold text-amber-600 dark:text-amber-400">฿100,000</p>
-                        </div>
+                        <button onclick="openDcaModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold flex items-center gap-1 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> บันทึก DCA
+                        </button>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2.5">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">ต้นทุนสะสมรวม</p>
-                            <p id="dca-total-cost" class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mt-0.5">฿0</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">ต้นทุนสะสม</p>
+                            <p id="dca-total-cost" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">฿0</p>
                         </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">มูลค่าพอร์ตปัจจุบัน</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">มูลค่าปัจจุบัน</p>
                             <p id="dca-current-val" class="text-sm sm:text-base font-bold text-amber-600 dark:text-amber-400 mt-0.5">฿0</p>
                         </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">ผลตอบแทน (P/L)</p>
-                            <p id="dca-pnl-pct" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0%</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                            <p class="text-[11px] text-slate-400">ผลตอบแทน (%)</p>
+                            <p id="dca-pnl-pct" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">+0.0%</p>
                         </div>
                     </div>
 
@@ -430,351 +414,389 @@
                         <canvas id="dcaGrowthChart"></canvas>
                     </div>
 
-                    <div class="space-y-2">
-                        <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">ประวัติการเติมเงิน DCA ล่าสุด</h4>
-                        <div id="dca-history-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                            <!-- Rendered by JS -->
-                        </div>
+                    <div class="space-y-1.5">
+                        <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">ประวัติการเติม DCA ล่าสุด</h4>
+                        <div id="dca-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== VIEW 4: 5-YEAR ROADMAP & SKILL CHECKLIST ==================== -->
+        <!-- ==================== VIEW 4: 5-YEAR ROADMAP & MILESTONES ==================== -->
         <div id="view-roadmap" class="app-view hidden space-y-6">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="map" class="w-5 h-5 text-indigo-500"></i>
-                            แผนที่นำทาง 5 ปี & เช็กลิสต์ทักษะ (Interactive Roadmap)
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คลิกเช็กเมื่อทำสำเร็จ หรือเพิ่ม/แก้ไขเป้าหมายย่อยให้สอดคล้องกับชีวิตจริง</p>
-                    </div>
-                    <button onclick="openMilestoneModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 shadow-sm shrink-0">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>เพิ่มเป้าหมายใหม่</span>
-                    </button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="map" class="w-5 h-5 text-indigo-500"></i>
+                        แผนชีวิต 5 ปี & เป้าหมายรายเฟส (5-Year Master Roadmap)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ติ๊กเป้าหมายที่ทำสำเร็จ เพิ่ม/แก้ไขเป้าหมายใหม่ได้ตลอดเวลา</p>
                 </div>
+                <button onclick="openMilestoneModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition self-start sm:self-auto">
+                    <i data-lucide="plus" class="w-4 h-4"></i> เพิ่มเป้าหมายใหม่
+                </button>
+            </div>
 
-                <!-- Phase Filter Tabs -->
-                <div class="flex flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                    <button onclick="setPhaseFilter('all')" id="tab-all" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">ทั้งหมด</button>
-                    <button onclick="setPhaseFilter('1')" id="tab-1" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Phase 1: ปี 1-2.5 (เรียนเทียบโอน)</button>
-                    <button onclick="setPhaseFilter('2')" id="tab-2" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Phase 2: ปี 3-4 (กทม. Data Analyst)</button>
-                    <button onclick="setPhaseFilter('3')" id="tab-3" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Phase 3: ปี 5+ (เกาหลีใต้)</button>
-                </div>
+            <!-- Phase Filter Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="setPhaseFilter('all')" id="tab-all" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">ทั้งหมด (All Phases)</button>
+                <button onclick="setPhaseFilter('1')" id="tab-1" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 1: เรียนเทียบโอน (ปี 1-2.5)</button>
+                <button onclick="setPhaseFilter('2')" id="tab-2" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 2: ทำงาน กทม. (ปี 3-4)</button>
+                <button onclick="setPhaseFilter('3')" id="tab-3" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 3: สู่เกาหลีใต้ (ปี 5+)</button>
+            </div>
 
-                <!-- Milestones Container -->
-                <div id="roadmap-container" class="space-y-6">
-                    <!-- Rendered by JS -->
-                </div>
+            <div id="roadmap-container" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <!-- Rendered by JS -->
             </div>
         </div>
-
     </main>
 
-    <!-- Mobile Bottom Navigation Bar (One-Handed Friendly) -->
+    <!-- Mobile Bottom Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-4 h-16 px-1">
-        <button onclick="switchView('dashboard')" id="nav-mob-dashboard" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-            <span class="text-[10px]">ภาพรวม</span>
+        <button onclick="switchView('dashboard')" id="nav-mob-dashboard" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>ภาพรวม</span>
         </button>
-        <button onclick="switchView('cashflow')" id="nav-mob-cashflow" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
-            <i data-lucide="wallet" class="w-5 h-5"></i>
-            <span class="text-[10px]">บัญชี/งานเสริม</span>
+        <button onclick="switchView('cashflow')" id="nav-mob-cashflow" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span>บัญชี</span>
         </button>
-        <button onclick="switchView('trading')" id="nav-mob-trading" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
-            <i data-lucide="candlestick-chart" class="w-5 h-5"></i>
-            <span class="text-[10px]">พอร์ต & DCA</span>
+        <button onclick="switchView('trading')" id="nav-mob-trading" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <i data-lucide="candlestick-chart" class="w-4 h-4"></i>
+            <span>พอร์ต/DCA</span>
         </button>
-        <button onclick="switchView('roadmap')" id="nav-mob-roadmap" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
-            <i data-lucide="map" class="w-5 h-5"></i>
-            <span class="text-[10px]">แผน 5 ปี</span>
+        <button onclick="switchView('roadmap')" id="nav-mob-roadmap" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>แผน 5 ปี</span>
         </button>
     </nav>
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- 1. Countdown Targets Modal -->
+    <!-- 1. Countdown Modal -->
     <div id="countdown-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งค่าวันเป้าหมายสำคัญ (Countdowns)</h3>
-                <button onclick="closeModal('countdown-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งวันที่เป้าหมายสำคัญ</h3>
+                <button onclick="closeModal('countdown-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <form onsubmit="saveCountdowns(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">1. วันสำเร็จการศึกษาเทียบโอน มทร.</label>
-                    <input type="date" id="cd-date-1" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">1. วันเรียนจบเทียบโอน มทร.</label>
+                    <input type="date" id="cd-date-1" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">2. วันย้ายเข้าทำงานสาย Data ที่กรุงเทพฯ</label>
-                    <input type="date" id="cd-date-2" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">2. วันย้ายเข้าทำงาน กทม.</label>
+                    <input type="date" id="cd-date-2" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">3. วันสอบภาษา (IELTS / TOPIK) หรือยื่นไปเกาหลีใต้</label>
-                    <input type="date" id="cd-date-3" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">3. วันสอบภาษา IELTS / TOPIK</label>
+                    <input type="date" id="cd-date-3" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('countdown-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('countdown-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกวันที่</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 2. Add Transaction Modal -->
+    <!-- 2. Transaction Modal -->
     <div id="transaction-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">บันทึกรายรับ-รายจ่ายจริง</h3>
-                <button onclick="closeModal('transaction-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">บันทึกรายรับ-รายจ่าย / ออมเงิน</h3>
+                <button onclick="closeModal('transaction-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <form onsubmit="saveTransaction(event)" class="space-y-3.5">
+            <form onsubmit="saveTransaction(event)" class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ประเภท</label>
-                        <select id="tx-type" onchange="updateTxCategoryOptions()" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">ประเภทรายการ</label>
+                        <select id="tx-type" onchange="updateTxCategoryOptions()" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                             <option value="income">รายรับ (+)</option>
                             <option value="expense">รายจ่าย (-)</option>
-                            <option value="saving">โอนเก็บเงินสำรอง กทม.</option>
+                            <option value="saving">เก็บเข้าทุน กทม.</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">วันที่</label>
-                        <input type="date" id="tx-date" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">วันที่</label>
+                        <input type="date" id="tx-date" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">หมวดหมู่</label>
-                    <select id="tx-category" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <!-- Populated by JS -->
-                    </select>
+                    <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
+                    <select id="tx-category" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">จำนวนเงิน (บาท)</label>
-                    <input type="number" id="tx-amount" min="1" step="any" required placeholder="0.00" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">จำนวนเงิน (บาท)</label>
+                    <input type="number" id="tx-amount" min="1" step="any" required placeholder="0" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">บันทึกช่วยจำ (ไม่บังคับ)</label>
-                    <input type="text" id="tx-note" placeholder="เช่น วิ่ง Grab รอบเย็น 3 ชม. / ค่าน้ำมันเต็มถัง" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">บันทึกเพิ่มเติม (ไม่บังคับ)</label>
+                    <input type="text" id="tx-note" placeholder="เช่น วิ่ง Grab รอบเย็น 3 ชม." class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('transaction-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('transaction-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">บันทึกรายการ</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 3. BKK Relocation Goal Modal -->
+    <!-- 3. BKK Fund Goal Modal -->
     <div id="bkk-goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งเป้าหมายกองทุนย้ายเข้า กทม.</h3>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งค่าเงินสำรองย้ายเข้า กทม.</h3>
+                <button onclick="closeModal('bkk-goal-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
             <form onsubmit="saveBkkGoal(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ยอดเงินสำรองตั้งต้นที่มีอยู่แล้ว (บาท)</label>
-                    <input type="number" id="bkk-base-input" min="0" step="100" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">เงินสำรองตั้งต้นที่มีอยู่แล้ว (บาท)</label>
+                    <input type="number" id="bkk-base-input" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">เป้าหมายเงินสำรองก่อนเข้า กทม. (บาท)</label>
-                    <input type="number" id="bkk-target-input" min="5000" step="1000" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">เป้าหมายเงินสำรองก่อนเข้า กทม. (บาท)</label>
+                    <input type="number" id="bkk-target-input" min="1000" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('bkk-goal-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('bkk-goal-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">บันทึกเป้าหมาย</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 4. Prop Firm Update Modal -->
+    <!-- 4. Prop Firm Modal -->
     <div id="prop-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">อัปเดตสถานะพอร์ต Prop Firm</h3>
-                <button onclick="closeModal('prop-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button onclick="closeModal('prop-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <form onsubmit="savePropData(event)" class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">กองทุน (Prop Firm)</label>
-                        <input type="text" id="prop-in-firm" required placeholder="เช่น FundingPips / FTMO" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">กองทุน (Prop Firm)</label>
+                        <input type="text" id="prop-in-firm" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ขนาดพอร์ต (Account Size)</label>
-                        <input type="text" id="prop-in-size" required placeholder="เช่น $5,000 / $10,000" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">ขนาดพอร์ต (Size)</label>
+                        <input type="text" id="prop-in-size" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">สถานะปัจจุบัน (Stage)</label>
-                    <select id="prop-in-stage" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">สถานะปัจจุบัน (Stage)</label>
+                    <select id="prop-in-stage" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                         <option value="Demo & เก็บสถิติระบบเทรด">Demo & เก็บสถิติระบบเทรด</option>
-                        <option value="Evaluation Phase 1">กำลังสอบ Evaluation Phase 1</option>
-                        <option value="Evaluation Phase 2">กำลังสอบ Evaluation Phase 2</option>
-                        <option value="Funded Trader (พอร์ตจริง)">Funded Trader (พอร์ตจริงแล้ว)</option>
+                        <option value="Challenge Phase 1">Challenge Phase 1</option>
+                        <option value="Verification Phase 2">Verification Phase 2</option>
+                        <option value="Funded Account (พอร์ตจริง)">Funded Account (พอร์ตจริง)</option>
                     </select>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Win Rate (%)</label>
-                        <input type="number" id="prop-in-winrate" min="0" max="100" step="0.1" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">Win Rate (%)</label>
+                        <input type="number" step="0.1" id="prop-in-winrate" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Max DD (%)</label>
-                        <input type="number" id="prop-in-dd" min="0" max="100" step="0.1" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">Max DD (%)</label>
+                        <input type="number" step="0.1" id="prop-in-dd" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Payout รวม (฿)</label>
-                        <input type="number" id="prop-in-payout" min="0" step="100" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">Payout รวม (฿)</label>
+                        <input type="number" id="prop-in-payout" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">กติกาคุมความเสี่ยงส่วนตัว</label>
-                    <input type="text" id="prop-in-note" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <label class="block text-xs font-medium mb-1">กติกาคุมความเสี่ยง</label>
+                    <input type="text" id="prop-in-note" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('prop-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกสถานะพอร์ต</button>
+                    <button type="button" onclick="closeModal('prop-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกข้อมูล</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 5. Add/Update DCA Portfolio Modal -->
+    <!-- 5. DCA Modal -->
     <div id="dca-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">บันทึกการลงทุน DCA & อัปเดตมูลค่าพอร์ต</h3>
-                <button onclick="closeModal('dca-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button onclick="closeModal('dca-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <form onsubmit="saveDcaEntry(event)" class="space-y-3">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">สินทรัพย์ที่ DCA</label>
-                        <input type="text" id="dca-in-asset" placeholder="เช่น S&P500 / BTC / ทองคำ" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ยอดเงินเติมรอบนี้ (บาท)</label>
-                        <input type="number" id="dca-in-add" min="0" step="100" value="0" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
+                <div>
+                    <label class="block text-xs font-medium mb-1">สินทรัพย์ที่ลงทุน (Asset / ETF)</label>
+                    <input type="text" id="dca-in-asset" required placeholder="เช่น S&P500 / Nasdaq / Gold" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">มูลค่าพอร์ตรวมปัจจุบัน (บาท)</label>
-                        <input type="number" id="dca-in-val" min="0" step="100" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">ยอดเงินเติม DCA รอบนี้ (฿)</label>
+                        <input type="number" id="dca-in-add" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">เป้าหมายพอร์ต 5 ปี (บาท)</label>
-                        <input type="number" id="dca-in-goal" min="1000" step="1000" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                        <label class="block text-xs font-medium mb-1">มูลค่าพอร์ตปัจจุบันทั้งหมด (฿)</label>
+                        <input type="number" id="dca-in-val" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                     </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium mb-1">เป้าหมายพอร์ต DCA ระยะยาว (฿)</label>
+                    <input type="number" id="dca-in-goal" min="1000" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('dca-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white">บันทึกพอร์ต DCA</button>
+                    <button type="button" onclick="closeModal('dca-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white">บันทึกพอร์ต DCA</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 6. Add/Edit Milestone Modal -->
+    <!-- 6. Milestone Modal -->
     <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 id="milestone-modal-title" class="text-base font-bold text-slate-900 dark:text-white">เพิ่มเป้าหมายใหม่ (Add Milestone)</h3>
-                <button onclick="closeModal('milestone-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <h3 id="milestone-modal-title" class="text-base font-bold text-slate-900 dark:text-white">เพิ่มเป้าหมายใหม่</h3>
+                <button onclick="closeModal('milestone-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <form onsubmit="saveMilestone(event)" class="space-y-4">
+            <form onsubmit="saveMilestone(event)" class="space-y-3">
                 <input type="hidden" id="ms-id">
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ช่วงเวลา (Phase)</label>
-                    <select id="ms-phase" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <option value="1">Phase 1: ปีที่ 1 - 2.5 (ช่วงเรียนเทียบโอน มทร.)</option>
-                        <option value="2">Phase 2: ปีที่ 3 - 4 (ทำงานสาย Data ที่กรุงเทพฯ)</option>
-                        <option value="3">Phase 3: ปีที่ 5+ (ก้าวสู่เกาหลีใต้ & อิสรภาพทางการเงิน)</option>
-                    </select>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium mb-1">ช่วงเวลา (Phase)</label>
+                        <select id="ms-phase" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                            <option value="1">Phase 1 (ปี 1-2.5)</option>
+                            <option value="2">Phase 2 (ปี 3-4)</option>
+                            <option value="3">Phase 3 (ปี 5+)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
+                        <select id="ms-category" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                            <option value="Skill & Career">Skill & Career</option>
+                            <option value="Finance & Trading">Finance & Trading</option>
+                            <option value="Education & Language">Education & Language</option>
+                            <option value="Life & Health">Life & Health</option>
+                        </select>
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">เสาหลัก / หมวดหมู่ (Pillar)</label>
-                    <select id="ms-category" required class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <option value="Skill & Career">ทักษะ Financial Data & Coding</option>
-                        <option value="Education & Language">ภาษา (English / Korean) & การศึกษา</option>
-                        <option value="Finance & Trading">การเงิน & พอร์ตลงทุน (Prop Firm / DCA)</option>
-                        <option value="Life & Health">การจัดตารางชีวิต & สุขภาพ</option>
-                    </select>
+                    <label class="block text-xs font-medium mb-1">ชื่อเป้าหมาย</label>
+                    <input type="text" id="ms-title" required placeholder="เช่น ทำโปรเจกต์วิเคราะห์ข้อมูลหุ้นด้วย Python" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชื่อเป้าหมาย (Title)</label>
-                    <input type="text" id="ms-title" required placeholder="เช่น ทำโปรเจกต์วิเคราะห์ข้อมูลหุ้นด้วย Python & SQL" class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">รายละเอียดเพิ่มเติม (ไม่บังคับ)</label>
-                    <textarea id="ms-desc" rows="2" placeholder="ระบุเกณฑ์วัดผลหรือโน้ตสั้นๆ..." class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2"></textarea>
+                    <label class="block text-xs font-medium mb-1">รายละเอียดเพิ่มเติม</label>
+                    <textarea id="ms-desc" rows="2" placeholder="ระบุตัวชี้วัดความสำเร็จ..." class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('milestone-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
+                    <button type="button" onclick="closeModal('milestone-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกเป้าหมาย</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 7. Cloud Sync & Export/Import Modal -->
-    <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-5">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="cloud" class="w-5 h-5 text-indigo-500"></i>
-                    ซิงก์ข้ามอุปกรณ์ & ส่งออกรายงาน (Sync & Export)
-                </h3>
-                <button onclick="closeModal('backup-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <!-- 7. GitHub REST API Cloud Database & Offline Backup Modal -->
+    <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="github" class="w-5 h-5 text-indigo-500"></i>
+                        ฐานข้อมูลกลาง GitHub (GitHub Cloud DB)
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">สร้างและเขียนทับไฟล์ข้อมูลเดิมใน Repository อัตโนมัติ เปิดซิงก์ได้ทั้งมือถือและคอม</p>
+                </div>
+                <button onclick="closeModal('github-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
 
-            <!-- Cross-Device Sync Key Section -->
-            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">1. รหัสซิงก์ข้ามอุปกรณ์ (Personal Sync Code)</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300">คัดลอกรหัสนี้ไปใส่ในมือถือ (ระหว่างพักเบรก/วิ่งงาน) หรือคอมพิวเตอร์ที่หอพัก เพื่ออัปเดตข้อมูลชุดเดียวกันแบบ Real-time:</p>
-                <div class="flex gap-2">
-                    <input type="text" id="sync-code-display" readonly class="flex-1 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200">
-                    <button onclick="copySyncCode()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition flex items-center gap-1 shrink-0">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอก
-                    </button>
-                </div>
-                <div class="pt-1">
-                    <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">เชื่อมต่อกับรหัสจากเครื่องอื่น:</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="sync-code-input" placeholder="วางรหัส Sync Code ที่นี่..." class="flex-1 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <button onclick="applyCustomSyncCode()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 text-white text-xs font-medium transition shrink-0">เชื่อมต่อ</button>
+            <!-- Live Sync Status & SHA Info -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="font-semibold text-slate-700 dark:text-slate-200">สถานะการเชื่อมต่อ:</span>
+                        <span id="gh-modal-status" class="font-bold text-slate-500">ยังไม่ได้ตั้งค่า</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                        ซิงก์ล่าสุด: <span id="gh-last-sync">-</span> | File SHA: <code id="gh-file-sha" class="font-mono text-indigo-600 dark:text-indigo-400">-</code>
                     </div>
                 </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <input type="checkbox" id="gh-auto-sync-toggle" onchange="toggleAutoSyncSetting()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-200">เขียนทับอัตโนมัติ (Auto-Save)</span>
+                </label>
             </div>
 
-            <!-- Reports & JSON Backup -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">2. ส่งออกรายงาน & สำรองไฟล์ (Reports & Backup)</h4>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="exportMarkdownReport()" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="file-text" class="w-4 h-4 text-violet-500"></i> สรุปรายงาน (.MD)
+            <!-- GitHub Credentials Form -->
+            <form onsubmit="saveGithubConfig(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">GitHub Username (Owner)</label>
+                        <input type="text" id="gh-owner" required placeholder="เช่น somchai-dev" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชื่อ Repository</label>
+                        <input type="text" id="gh-repo" required placeholder="เช่น life-roadmap-os" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Branch</label>
+                        <input type="text" id="gh-branch" required value="main" placeholder="main" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชื่อไฟล์ข้อมูล (Data File Path)</label>
+                        <input type="text" id="gh-path" required value="data.json" placeholder="data.json" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        GitHub Personal Access Token (PAT)
+                        <span class="text-[11px] font-normal text-slate-400">(เก็บเฉพาะในเบราว์เซอร์เครื่องนี้เท่านั้น)</span>
+                    </label>
+                    <input type="password" id="gh-token" required placeholder="github_pat_... หรือ ghp_..." class="w-full text-xs sm:text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <p class="text-[11px] text-slate-400 mt-1">แนะนำใช้ Fine-grained Token ที่เปิดสิทธิ์ <strong>Contents: Read and write</strong> เฉพาะ Repository นี้</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i> เชื่อมต่อ & สร้างไฟล์อัตโนมัติ
                     </button>
-                    <button onclick="exportTransactionsCSV()" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="table" class="w-4 h-4 text-amber-500"></i> บัญชีการเงิน (.CSV)
+                    <button type="button" onclick="pullFromGithub(false)" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="ดึงข้อมูลล่าสุดจาก GitHub มาแสดง">
+                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> ดึงข้อมูลล่าสุด
                     </button>
-                    <button onclick="exportJSON()" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> สำรองข้อมูล (.JSON)
+                    <button type="button" onclick="pushToGithub(false)" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="เขียนทับไฟล์เดิมบน GitHub ทันที">
+                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> บันทึกทับไฟล์เดิม
                     </button>
-                    <label class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition">
-                        <i data-lucide="upload" class="w-4 h-4 text-indigo-500"></i> กู้คืนไฟล์ (.JSON)
+                </div>
+            </form>
+
+            <!-- Delete Remote File & Offline Backup -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="confirmDeleteGithubFile()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบไฟล์ข้อมูลเดิมบน GitHub (Delete File)
+                    </button>
+                    <button type="button" onclick="disconnectGithub()" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline">
+                        ล้างค่า Token ออกจากเครื่องนี้
+                    </button>
+                </div>
+
+                <!-- Offline Reports & Backup -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button type="button" onclick="exportMarkdownReport()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-violet-500"></i> รายงาน (.MD)
+                    </button>
+                    <button type="button" onclick="exportTransactionsCSV()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
+                        <i data-lucide="table" class="w-3.5 h-3.5 text-amber-500"></i> บัญชี (.CSV)
+                    </button>
+                    <label class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-500"></i> นำเข้า JSON
                         <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
                     </label>
                 </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                <button onclick="confirmResetAll()" class="text-xs text-rose-500 hover:text-rose-600 font-medium flex items-center gap-1">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> รีเซ็ตกลับเป็นค่าเริ่มต้น
-                </button>
-                <button onclick="closeModal('backup-modal')" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ปิดหน้าต่าง</button>
             </div>
         </div>
     </div>
@@ -793,12 +815,8 @@
         </div>
     </div>
 
-    <!-- Application Logic & Firebase Cloud Sync -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <!-- Application Logic & GitHub REST API Cloud Database Engine -->
+    <script>
         // Default Initial State tailored to User's 5-Year Journey
         const DEFAULT_STATE = {
             currentPhase: "1",
@@ -846,44 +864,72 @@
             ],
             habitStreak: 1,
             milestones: [
-                // Phase 1
                 { id: "m1", phase: "1", category: "Life & Health", title: "ปรับตารางงานและเวลาพักผ่อนให้สมดุล (ลดความล้าสะสม)", desc: "จัดสรรเวลาหลังเลิกเรียน 16:30 น. ให้มีช่วงพักและฝึกสกิลก่อนทำงาน", done: false },
                 { id: "m2", phase: "1", category: "Skill & Career", title: "เชี่ยวชาญ SQL, Python (Pandas) และ Power BI / Tableau", desc: "ดึงข้อมูล ทำความสะอาดข้อมูล และสร้าง Financial Dashboard ได้จริง", done: false },
                 { id: "m3", phase: "1", category: "Skill & Career", title: "สร้าง Portfolio โปรเจกต์วิเคราะห์ข้อมูลการเงิน 2-3 ชิ้น", desc: "เช่น วิเคราะห์งบการเงินหุ้น หรือจำลองผลตอบแทนการลงทุน DCA", done: false },
                 { id: "m4", phase: "1", category: "Finance & Trading", title: "สะสมเงินสำรองย้ายเข้ากรุงเทพฯ ให้ครบ 30,000 บาท", desc: "ครอบคลุมค่ามัดจำหอพัก ค่าเดินทาง และค่ากินอยู่เดือนแรกใน กทม.", done: false },
                 { id: "m5", phase: "1", category: "Education & Language", title: "สำเร็จการศึกษาระดับปริญญาตรี (หลักสูตรเทียบโอน มทร.)", desc: "จบภายใน 2-2.5 ปี พร้อมเรซูเม่สาย Financial Data Analyst", done: false },
-                // Phase 2
                 { id: "m6", phase: "2", category: "Skill & Career", title: "ได้งานตำแหน่ง Financial Data Analyst / Data Analyst ใน กทม.", desc: "เก็บประสบการณ์ทำงานจริงในองค์กรสายการเงิน ฟินเทค หรือธนาคาร", done: false },
                 { id: "m7", phase: "2", category: "Finance & Trading", title: "เดินหน้า DCA พอร์ตลงทุนระยะยาวอย่างสม่ำเสมอทุกเดือน", desc: "หักเงินออมลงทุนทันทีที่เงินเดือนออก สร้างฐานความมั่งคั่งระยะยาว", done: false },
                 { id: "m8", phase: "2", category: "Finance & Trading", title: "สอบผ่านพอร์ต Prop Firm (FTMO / FundingPips) ด้วยเงินเย็น", desc: "บริหารความเสี่ยงตามกฎอย่างเคร่งครัด และถอนกำไรมาสมทบพอร์ต DCA", done: false },
                 { id: "m9", phase: "2", category: "Education & Language", title: "สอบวัดระดับภาษาอังกฤษ (TOEIC 750+ หรือ IELTS 6.5+)", desc: "เตรียมคุณสมบัติภาษาอังกฤษให้พร้อมสำหรับบริษัทข้ามชาติและทุนเรียนต่อ", done: false },
-                // Phase 3
                 { id: "m10", phase: "3", category: "Education & Language", title: "เตรียมภาษาเกาหลี (TOPIK) และเส้นทางงาน/ทุนเรียนต่อเกาหลีใต้", desc: "ศึกษาทุน GKS / ทุนวิจัยสาย Data หรือตำแหน่งงาน Tech ในเกาหลีใต้", done: false },
                 { id: "m11", phase: "3", category: "Skill & Career", title: "ยื่นสมัครงานสาย Data/Finance หรือเรียนต่อที่ประเทศเกาหลีใต้", desc: "ใช้ประสบการณ์ทำงาน 2 ปีในไทย + พอร์ตโปรเจกต์เป็นจุดแข็งหลัก", done: false },
                 { id: "m12", phase: "3", category: "Finance & Trading", title: "มีกระแสเงินสดหลายทางและพอร์ตลงทุนที่เติบโตอย่างยั่งยืน", desc: "บรรลุเป้าหมายความมั่นคงทางการเงินและใช้ชีวิตที่เกาหลีใต้ได้ตามฝัน", done: false }
             ]
         };
 
-        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const LOCAL_DATA_KEY = 'life_os_5yr_state_v2';
+        const GH_CONFIG_KEY = 'life_os_gh_config_v1';
+
+        let appState = loadLocalState();
+        let ghConfig = loadGhConfig();
         let activeView = "dashboard";
         let currentPhaseFilter = "all";
         let charts = { dash: null, cashflow: null, dca: null };
-        let db = null, auth = null, currentUser = null, unsubscribeSnapshot = null;
         let isDark = false;
+        let autoSyncTimer = null;
+        let currentFileSha = null;
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'roadmap-5yr-os';
-
-        function getOrCreateSyncCode() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlSync = urlParams.get('sync');
-            if (urlSync && urlSync.trim().length >= 4) return urlSync.trim();
-            if (window.name && window.name.startsWith('sync_')) return window.name.replace('sync_', '');
-            const generated = 'life_' + Math.random().toString(36).substring(2, 10);
-            window.name = 'sync_' + generated;
-            return generated;
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem(LOCAL_DATA_KEY);
+                if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+            } catch (e) { console.error(e); }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
 
-        let activeSyncCode = getOrCreateSyncCode();
+        function loadGhConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) { console.error(e); }
+            return { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', autoSync: true };
+        }
+
+        function isGhConfigured() {
+            return Boolean(ghConfig && ghConfig.owner && ghConfig.repo && ghConfig.path && ghConfig.token);
+        }
+
+        // UTF-8 Safe Base64 Encoding & Decoding for Thai Text
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binString = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binString += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binString);
+        }
+
+        function base64ToUtf8(base64) {
+            const cleanBase64 = base64.replace(/\s/g, '');
+            const binString = atob(cleanBase64);
+            const bytes = new Uint8Array(binString.length);
+            for (let i = 0; i < binString.length; i++) {
+                bytes[i] = binString.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
 
         // Theme Management
         function initTheme() {
@@ -899,14 +945,13 @@
             renderCharts();
         };
 
-        // View Navigation (Mobile & Desktop)
+        // View Navigation
         window.switchView = function(viewName) {
             activeView = viewName;
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
             const target = document.getElementById(`view-${viewName}`);
             if (target) target.classList.remove('hidden');
 
-            // Update Desktop Nav
             document.querySelectorAll('.nav-desk-btn').forEach(btn => {
                 btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
                 btn.classList.add('text-slate-600', 'dark:text-slate-300');
@@ -917,7 +962,6 @@
                 activeDesk.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
             }
 
-            // Update Mobile Bottom Nav
             document.querySelectorAll('.nav-mob-btn').forEach(btn => {
                 btn.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'font-semibold');
                 btn.classList.add('text-slate-500', 'dark:text-slate-400');
@@ -932,7 +976,6 @@
             lucide.createIcons();
         };
 
-        // Toast Helper
         window.showToast = function(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -948,91 +991,266 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3200);
         };
 
-        // Firebase Initialization & Sync (Rule 1, 2, 3)
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    updateSyncUI('offline', 'โหมดออฟไลน์ (ส่งออกไฟล์ได้)');
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
+        // ==================== GITHUB REST API ENGINE ====================
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) subscribeToCloudData();
-                });
-            } catch (error) {
-                console.error("Firebase init error:", error);
-                updateSyncUI('offline', 'ซิงก์ขัดข้อง');
-            }
-        }
-
-        function updateSyncUI(status, text) {
+        function updateSyncUI(status, text, sha = null) {
             const dot = document.getElementById('sync-dot');
             const label = document.getElementById('sync-text');
-            if (!dot || !label) return;
-            dot.classList.remove('bg-amber-500', 'bg-emerald-500', 'bg-rose-500', 'animate-pulse');
-            if (status === 'synced') dot.classList.add('bg-emerald-500');
-            else if (status === 'syncing') dot.classList.add('bg-amber-500', 'animate-pulse');
-            else dot.classList.add('bg-rose-500');
-            label.textContent = text;
-        }
+            const modalStatus = document.getElementById('gh-modal-status');
+            const shaEl = document.getElementById('gh-file-sha');
+            const lastSyncEl = document.getElementById('gh-last-sync');
 
-        function subscribeToCloudData() {
-            if (!db || !currentUser) return;
-            if (unsubscribeSnapshot) unsubscribeSnapshot();
-            updateSyncUI('syncing', 'กำลังซิงก์...');
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'life_os_v2', activeSyncCode);
+            if (sha) currentFileSha = sha;
 
-            unsubscribeSnapshot = onSnapshot(docRef, (docSnap) => {
-                if (docSnap.exists()) {
-                    const cloudData = docSnap.data();
-                    if (cloudData && cloudData.payload) {
-                        try {
-                            const parsed = JSON.parse(cloudData.payload);
-                            appState = { ...DEFAULT_STATE, ...parsed };
-                            renderAll();
-                        } catch (e) { console.error(e); }
-                    }
-                    updateSyncUI('synced', 'ซิงก์คลาวด์แล้ว');
-                } else {
-                    saveStateToCloud();
-                }
-            }, (error) => {
-                console.error("Firestore error:", error);
-                updateSyncUI('offline', 'ซิงก์ไม่สำเร็จ');
-            });
-        }
+            if (dot && label) {
+                dot.classList.remove('bg-slate-400', 'bg-amber-500', 'bg-emerald-500', 'bg-rose-500', 'animate-pulse');
+                if (status === 'synced') dot.classList.add('bg-emerald-500');
+                else if (status === 'syncing') dot.classList.add('bg-amber-500', 'animate-pulse');
+                else if (status === 'error') dot.classList.add('bg-rose-500');
+                else dot.classList.add('bg-slate-400');
+                label.textContent = text;
+            }
 
-        async function saveStateToCloud() {
-            appState.lastUpdated = new Date().toISOString();
-            renderAll();
-            if (!db || !currentUser) return;
-            try {
-                updateSyncUI('syncing', 'กำลังบันทึก...');
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'life_os_v2', activeSyncCode);
-                await setDoc(docRef, {
-                    payload: JSON.stringify(appState),
-                    updatedAt: appState.lastUpdated
-                });
-                updateSyncUI('synced', 'บันทึกคลาวด์แล้ว');
-            } catch (error) {
-                console.error("Save error:", error);
-                updateSyncUI('offline', 'บันทึกไม่สำเร็จ');
+            if (modalStatus) {
+                modalStatus.textContent = text;
+                modalStatus.className = 'font-bold ' + (status === 'synced' ? 'text-emerald-600 dark:text-emerald-400' : (status === 'error' ? 'text-rose-600' : 'text-amber-600'));
+            }
+            if (shaEl) shaEl.textContent = currentFileSha ? currentFileSha.slice(0, 10) + '...' : 'ยังไม่มีไฟล์';
+            if (lastSyncEl && status === 'synced') {
+                lastSyncEl.textContent = new Date().toLocaleTimeString('th-TH');
             }
         }
+
+        function getGithubApiUrl() {
+            const cleanPath = ghConfig.path.replace(/^\/+/, '');
+            return `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${cleanPath}`;
+        }
+
+        function getGithubHeaders() {
+            return {
+                'Authorization': `Bearer ${ghConfig.token}`,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'Content-Type': 'application/json'
+            };
+        }
+
+        // Pull latest data.json from GitHub (or auto-create if 404)
+        window.pullFromGithub = async function(silent = false) {
+            if (!isGhConfigured()) {
+                updateSyncUI('idle', 'ยังไม่เชื่อม GitHub');
+                return;
+            }
+            updateSyncUI('syncing', 'กำลังดึงข้อมูล...');
+            try {
+                const url = `${getGithubApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&t=${Date.now()}`;
+                const res = await fetch(url, { headers: getGithubHeaders(), cache: 'no-store' });
+
+                if (res.status === 404) {
+                    // File does not exist yet -> auto-create it!
+                    if (!silent) showToast('ไม่พบไฟล์เดิมบน GitHub กำลังสร้างไฟล์ใหม่ให้อัตโนมัติ...', 'info');
+                    await pushToGithub(silent, true);
+                    return;
+                }
+
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                currentFileSha = data.sha;
+                const decodedStr = base64ToUtf8(data.content);
+                const parsed = JSON.parse(decodedStr);
+
+                appState = { ...DEFAULT_STATE, ...parsed };
+                localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
+                renderAll();
+                updateSyncUI('synced', `ซิงก์ ${ghConfig.path} แล้ว`, data.sha);
+                if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก ${ghConfig.path} เรียบร้อย`, 'success');
+            } catch (err) {
+                console.error('GitHub Pull Error:', err);
+                updateSyncUI('error', 'ดึงข้อมูลไม่สำเร็จ');
+                if (!silent) showToast(`เกิดข้อผิดพลาด: ${err.message}`, 'error');
+            }
+        };
+
+        // Push & Overwrite existing data.json on GitHub (or create if missing)
+        window.pushToGithub = async function(silent = false, isCreating = false) {
+            if (!isGhConfigured()) {
+                if (!silent) openGithubModal();
+                return;
+            }
+            updateSyncUI('syncing', isCreating ? 'กำลังสร้างไฟล์...' : 'กำลังเขียนทับไฟล์...');
+            try {
+                // Always check latest SHA before PUT to safely overwrite existing file without 409 conflict
+                let latestSha = currentFileSha;
+                if (!isCreating) {
+                    const checkRes = await fetch(`${getGithubApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&t=${Date.now()}`, {
+                        headers: getGithubHeaders(),
+                        cache: 'no-store'
+                    });
+                    if (checkRes.ok) {
+                        const existingFile = await checkRes.json();
+                        latestSha = existingFile.sha;
+                    } else if (checkRes.status === 404) {
+                        latestSha = null;
+                    }
+                }
+
+                appState.lastUpdated = new Date().toISOString();
+                const jsonString = JSON.stringify(appState, null, 2);
+                const base64Content = utf8ToBase64(jsonString);
+
+                const bodyPayload = {
+                    message: latestSha ? `Update ${ghConfig.path} via 5-Year Life OS` : `Create ${ghConfig.path} via 5-Year Life OS`,
+                    content: base64Content,
+                    branch: ghConfig.branch || 'main'
+                };
+                if (latestSha) {
+                    bodyPayload.sha = latestSha;
+                }
+
+                const putRes = await fetch(getGithubApiUrl(), {
+                    method: 'PUT',
+                    headers: getGithubHeaders(),
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${putRes.status}`);
+                }
+
+                const result = await putRes.json();
+                const newSha = result.content ? result.content.sha : null;
+                localStorage.setItem(LOCAL_DATA_KEY, jsonString);
+                updateSyncUI('synced', `อัปเดต ${ghConfig.path} แล้ว`, newSha);
+                if (!silent) showToast(latestSha ? `เขียนทับไฟล์ ${ghConfig.path} บน GitHub สำเร็จ!` : `สร้างไฟล์ ${ghConfig.path} บน GitHub สำเร็จ!`, 'success');
+            } catch (err) {
+                console.error('GitHub Push Error:', err);
+                updateSyncUI('error', 'บันทึกไม่สำเร็จ');
+                if (!silent) showToast(`บันทึกขึ้น GitHub ไม่สำเร็จ: ${err.message}`, 'error');
+            }
+        };
+
+        // Delete Remote File on GitHub
+        window.confirmDeleteGithubFile = function() {
+            if (!isGhConfigured()) {
+                showToast('กรุณาเชื่อมต่อ GitHub ก่อนลบไฟล์', 'error');
+                return;
+            }
+            showConfirm(
+                `ลบไฟล์ "${ghConfig.path}" บน GitHub?`,
+                `ระบบจะลบไฟล์ ${ghConfig.path} เดิมออกจาก Repository (${ghConfig.owner}/${ghConfig.repo}) และรีเซ็ตข้อมูลในหน้านี้เป็นค่าเริ่มต้น คุณต้องการดำเนินการหรือไม่?`,
+                async () => {
+                    await deleteGithubFile();
+                }
+            );
+        };
+
+        async function deleteGithubFile() {
+            updateSyncUI('syncing', 'กำลังลบไฟล์เดิม...');
+            try {
+                const checkRes = await fetch(`${getGithubApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&t=${Date.now()}`, {
+                    headers: getGithubHeaders(),
+                    cache: 'no-store'
+                });
+                if (checkRes.status === 404) {
+                    currentFileSha = null;
+                    updateSyncUI('idle', 'ไม่พบไฟล์บน GitHub');
+                    showToast('ไม่พบไฟล์ดังกล่าวบน GitHub (อาจถูกลบไปแล้ว)', 'info');
+                    return;
+                }
+                if (!checkRes.ok) throw new Error(`HTTP ${checkRes.status}`);
+                const fileInfo = await checkRes.json();
+
+                const delRes = await fetch(getGithubApiUrl(), {
+                    method: 'DELETE',
+                    headers: getGithubHeaders(),
+                    body: JSON.stringify({
+                        message: `Delete ${ghConfig.path} via 5-Year Life OS`,
+                        sha: fileInfo.sha,
+                        branch: ghConfig.branch || 'main'
+                    })
+                });
+
+                if (!delRes.ok) {
+                    const errData = await delRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${delRes.status}`);
+                }
+
+                currentFileSha = null;
+                appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
+                renderAll();
+                updateSyncUI('idle', 'ลบไฟล์เดิมเรียบร้อย');
+                showToast(`ลบไฟล์ ${ghConfig.path} เดิมออกจาก GitHub เรียบร้อยแล้ว`, 'success');
+            } catch (err) {
+                console.error('GitHub Delete Error:', err);
+                updateSyncUI('error', 'ลบไฟล์ไม่สำเร็จ');
+                showToast(`ลบไฟล์ไม่สำเร็จ: ${err.message}`, 'error');
+            }
+        }
+
+        // Save State Helper (Local + Debounced Auto-Overwrite to GitHub)
+        function saveStateToCloud() {
+            appState.lastUpdated = new Date().toISOString();
+            localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
+            renderAll();
+
+            if (isGhConfigured() && ghConfig.autoSync !== false) {
+                updateSyncUI('syncing', 'รอเขียนทับอัตโนมัติ...');
+                clearTimeout(autoSyncTimer);
+                autoSyncTimer = setTimeout(() => {
+                    pushToGithub(true);
+                }, 1800);
+            }
+        }
+
+        // GitHub Config Modal Controls
+        window.openGithubModal = function() {
+            document.getElementById('gh-owner').value = ghConfig.owner || '';
+            document.getElementById('gh-repo').value = ghConfig.repo || '';
+            document.getElementById('gh-branch').value = ghConfig.branch || 'main';
+            document.getElementById('gh-path').value = ghConfig.path || 'data.json';
+            document.getElementById('gh-token').value = ghConfig.token || '';
+            document.getElementById('gh-auto-sync-toggle').checked = ghConfig.autoSync !== false;
+            document.getElementById('gh-file-sha').textContent = currentFileSha ? currentFileSha.slice(0, 10) + '...' : 'ยังไม่มีไฟล์';
+            openModal('github-modal');
+        };
+
+        window.saveGithubConfig = async function(e) {
+            e.preventDefault();
+            ghConfig = {
+                owner: document.getElementById('gh-owner').value.trim(),
+                repo: document.getElementById('gh-repo').value.trim(),
+                branch: document.getElementById('gh-branch').value.trim() || 'main',
+                path: document.getElementById('gh-path').value.trim() || 'data.json',
+                token: document.getElementById('gh-token').value.trim(),
+                autoSync: document.getElementById('gh-auto-sync-toggle').checked
+            };
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+            await pullFromGithub(false);
+        };
+
+        window.toggleAutoSyncSetting = function() {
+            ghConfig.autoSync = document.getElementById('gh-auto-sync-toggle').checked;
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+            showToast(ghConfig.autoSync ? 'เปิดโหมดเขียนทับไฟล์อัตโนมัติแล้ว' : 'ปิดโหมดเขียนทับอัตโนมัติ (ต้องกดปุ่มบันทึกเอง)', 'info');
+        };
+
+        window.disconnectGithub = function() {
+            localStorage.removeItem(GH_CONFIG_KEY);
+            ghConfig = { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', autoSync: true };
+            currentFileSha = null;
+            document.getElementById('gh-token').value = '';
+            updateSyncUI('idle', 'ยังไม่เชื่อม GitHub');
+            showToast('ล้างค่าการเชื่อมต่อ GitHub ออกจากเครื่องนี้แล้ว', 'info');
+        };
 
         // ==================== CALCULATIONS & RENDERING ====================
 
@@ -1816,8 +2034,8 @@
                     const imported = JSON.parse(e.target.result);
                     if (imported && Array.isArray(imported.milestones)) {
                         appState = { ...DEFAULT_STATE, ...imported };
+                        closeModal('github-modal');
                         saveStateToCloud();
-                        closeModal('backup-modal');
                         showToast('กู้คืนข้อมูลจากไฟล์ JSON สำเร็จ!', 'success');
                     } else {
                         showToast('รูปแบบไฟล์ไม่ถูกต้อง', 'error');
@@ -1865,7 +2083,11 @@
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
             renderAll();
-            initFirebase();
+            if (isGhConfigured()) {
+                pullFromGithub(true);
+            } else {
+                updateSyncUI('idle', 'ยังไม่เชื่อม GitHub');
+            }
         });
     </script>
 </body>
