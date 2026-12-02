@@ -1,2144 +1,304 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-Year Life & Career Roadmap Tracker — Personal Life OS</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans Thai -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js for Financial & Portfolio Visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', 'Noto Sans Thai', sans-serif; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.45); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.75); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Life OS 5 ปี</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#10201c;--mute:#61736e;--line:#e0e8e5;--soft:#f4f8f6;--acc:#0f766e;--acc-ink:#fff;--ok:#15803d;--bad:#be123c;--warn:#b45309;--hero:linear-gradient(135deg,#0f766e,#0b4f4a);--sh:0 1px 2px rgba(16,32,28,.05),0 6px 18px rgba(16,32,28,.05);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1311;--card:#131e1b;--ink:#e6efec;--mute:#8fa59f;--line:#223330;--soft:#0f1917;--acc:#2dd4bf;--acc-ink:#04201c;--ok:#4ade80;--bad:#fb7185;--warn:#fbbf24;--hero:linear-gradient(135deg,#115e59,#0a2f2b);--sh:none;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--hero);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+h1{font-size:16px;margin:0;line-height:1.2}
+.sub{font-size:12px;color:var(--mute)}
+nav{max-width:760px;margin:auto;display:flex;gap:4px;padding:0 12px 10px}
+nav button{flex:1;background:none;border:0;border-radius:10px;padding:8px 4px;font:inherit;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+nav button:hover{background:var(--soft)}
+nav button[aria-selected=true]{background:var(--acc);color:var(--acc-ink)}
+main{max-width:760px;margin:auto;padding:16px;display:grid;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+h2{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+button,input,select{font:inherit;color:inherit}
+input,select{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1;padding:6px 9px;border-radius:8px;opacity:.6}
+.x:hover{color:var(--bad);background:var(--soft);opacity:1}
+.row{display:flex;gap:8px;align-items:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+form.row{margin-top:14px;flex-wrap:wrap}
+form.row>*{flex:1 1 130px}form.row>.btn{flex:0 0 auto}
+.hero{background:var(--hero);color:#fff;border:0;display:flex;align-items:center;gap:16px;padding:20px}
+.hero .sub{color:rgba(255,255,255,.75)}
+.hero .big{font-size:20px;margin:2px 0 8px;display:block;line-height:1.3}
+.hero .meta{font-size:13px;color:rgba(255,255,255,.88)}
+.ring{--p:0;position:relative;width:76px;height:76px;flex:none}
+.ring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 8px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 8px),#000 0)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--mute)}
+.cd .lbl{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.cd>input{margin-top:10px;font-size:13px;padding:6px 10px}
+.cd .lbl{gap:4px;margin-bottom:8px}
+.cd .lbl input{background:none;border-color:transparent;font-weight:600;font-size:14px;padding:4px 6px;margin-left:-6px}
+.cd .lbl input:hover{border-color:var(--line)}
+.cd .lbl .x{padding:4px 7px}
+.bar-t{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}
+.bar-t i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .5s ease}
+.item{display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item label{flex:1;display:flex;gap:12px;align-items:center;cursor:pointer}
+.item input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;padding:0;border-radius:7px;border:2px solid var(--mute);background:none;flex:none;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.item input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+.item input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--acc-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.done{text-decoration:line-through;color:var(--mute)}
+.amt{font-weight:700;white-space:nowrap}
+.income{color:var(--ok)}.expense{color:var(--bad)}.saving{color:var(--warn)}
+.tdot{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--soft)}
+.empty{color:var(--mute);text-align:center;padding:18px 0 6px;margin:0;font-size:14px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--soft);color:var(--mute)}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:7px;max-width:55vw}
+.chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--bad)}.dot.busy{background:var(--warn)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(5,15,12,.55)}
+dialog label{display:block;font-size:12px;color:var(--mute);margin-top:10px}
+dialog label input{margin-top:4px}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+section label.sub input{margin-top:4px}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){
+ nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:6}
+ main{padding-bottom:96px}
+ .hero{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col pb-20 md:pb-0">
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><div class="logo">5Y</div><div><h1>Life OS 5 ปี</h1><div class="sub">เรียนจบ → งาน Data ที่ กทม. → เกาหลีใต้</div></div></div>
+    <button class="chip" data-act="gh" title="ตั้งค่าซิงก์ GitHub และสำรองข้อมูล"><span class="dot" id="dot"></span><span id="sync">ข้อมูลในเครื่อง</span></button>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="today">วันนี้</button>
+    <button role="tab" data-tab="money">เงิน</button>
+    <button role="tab" data-tab="plan">แผน 5 ปี</button>
+  </nav>
+</header>
+<main id="app"></main>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
-                    <i data-lucide="compass" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-sm sm:text-lg leading-tight tracking-tight">5-Year Life OS</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">RMUTL &rarr; BKK Data Analyst &rarr; South Korea</p>
-                </div>
-            </div>
-
-            <!-- Desktop Navigation Tabs -->
-            <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
-                <button onclick="switchView('dashboard')" id="nav-desk-dashboard" class="nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5">
-                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> ภาพรวม (Command Center)
-                </button>
-                <button onclick="switchView('cashflow')" id="nav-desk-cashflow" class="nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i> บัญชี & งานเสริม (Cashflow)
-                </button>
-                <button onclick="switchView('trading')" id="nav-desk-trading" class="nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
-                    <i data-lucide="candlestick-chart" class="w-3.5 h-3.5"></i> พอร์ต & DCA
-                </button>
-                <button onclick="switchView('roadmap')" id="nav-desk-roadmap" class="nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
-                    <i data-lucide="map" class="w-3.5 h-3.5"></i> แผน 5 ปี & ทักษะ
-                </button>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <!-- GitHub Cloud Sync Status Badge -->
-                <button onclick="openGithubModal()" id="sync-status" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" title="คลิกเพื่อตั้งค่าหรือซิงก์ฐานข้อมูล GitHub">
-                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                    <span id="sync-text" class="max-w-[140px] sm:max-w-none truncate">ยังไม่เชื่อม GitHub</span>
-                </button>
-
-                <!-- Manual Force Save / Overwrite Button -->
-                <button onclick="pushToGithub(false)" id="quick-save-gh-btn" class="hidden sm:flex p-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition items-center gap-1.5 shadow-sm" title="บันทึกเขียนทับไฟล์บน GitHub ทันที">
-                    <i data-lucide="save" class="w-3.5 h-3.5"></i>
-                    <span>บันทึกทับไฟล์</span>
-                </button>
-
-                <!-- GitHub DB & Backup Modal Trigger -->
-                <button onclick="openGithubModal()" class="p-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5" title="ตั้งค่าฐานข้อมูล GitHub และสำรองไฟล์">
-                    <i data-lucide="database" class="w-4 h-4 text-indigo-500"></i>
-                </button>
-
-                <!-- Theme Toggle -->
-                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" aria-label="สลับโหมดสี">
-                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-indigo-400"></i>
-                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-amber-500"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
-
-        <!-- ==================== VIEW 1: SMART COMMAND CENTER ==================== -->
-        <div id="view-dashboard" class="app-view space-y-6">
-
-            <!-- Top Row: Countdown Timers & Burnout Guard -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-                <!-- Countdown Card (7 cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <i data-lucide="hourglass" class="w-5 h-5 text-indigo-500"></i>
-                                นับถอยหลังสู่หมุดหมายสำคัญ (Target Countdowns)
-                            </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">คำนวณวันเหลือจริงอัตโนมัติทุกวัน เพื่อจัดลำดับพลังงานในแต่ละช่วง</p>
-                        </div>
-                        <button onclick="openCountdownModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center gap-1 transition">
-                            <i data-lucide="calendar-cog" class="w-4 h-4 text-indigo-500"></i>
-                            <span class="hidden sm:inline">ตั้งวันที่</span>
-                        </button>
-                    </div>
-
-                    <div id="countdown-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <!-- Rendered by JS -->
-                    </div>
-                </div>
-
-                <!-- Energy & Burnout Guard Card (5 cols) -->
-                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <i data-lucide="battery-charging" class="w-5 h-5 text-emerald-500"></i>
-                                เช็กพลังชีวิต (Burnout Guard)
-                            </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">ป้องกันการทำงานหนักเกินจนสมองล้าและเทรดพัง</p>
-                        </div>
-                        <span id="burnout-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">สมดุลดี</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">ชั่วโมงนอนเมื่อคืน (ชม.)</label>
-                            <input type="number" id="sleep-hours-input" min="0" max="16" step="0.5" onchange="updateEnergyCheck()" class="w-full text-lg font-bold bg-transparent text-slate-900 dark:text-white focus:outline-none">
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">เรียน + ทำงานวันนี้ (ชม.)</label>
-                            <input type="number" id="work-hours-input" min="0" max="20" step="0.5" onchange="updateEnergyCheck()" class="w-full text-lg font-bold bg-transparent text-slate-900 dark:text-white focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div id="burnout-advice" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                        กำลังประเมินสภาพร่างกาย...
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4 Pillars Progress Bars -->
-            <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="layers" class="w-5 h-5 text-indigo-500"></i>
-                            ความคืบหน้า 4 เสาหลักสู่อนาคต (4 Core Pillars)
-                        </h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">คำนวณอัตโนมัติจากเงินออมจริง พอร์ตลงทุน และเช็กลิสต์เป้าหมายแต่ละด้าน</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">เฟสปัจจุบัน:</span>
-                        <select id="current-phase-select" onchange="updateCurrentPhase(this.value)" class="text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <option value="1">Phase 1: เรียนเทียบโอน (ปี 1-2.5)</option>
-                            <option value="2">Phase 2: ทำงาน Data ที่ กทม. (ปี 3-4)</option>
-                            <option value="3">Phase 3: ก้าวสู่เกาหลีใต้ (ปี 5+)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="four-pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Rendered by JS -->
-                </div>
-            </section>
-
-            <!-- Bottom Row on Dashboard: Daily Micro-Tasks & Quick Summary -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Daily Micro-Tasks (6 cols) -->
-                <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <i data-lucide="flame" class="w-5 h-5 text-orange-500"></i>
-                                ภารกิจย่อยรายวัน (Daily 45-60 นาที)
-                            </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">ทำวันละนิดอย่างต่อเนื่อง สร้างนิสัยสู่สาย Data & เกาหลี</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 text-xs font-bold">
-                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                                <span id="habit-streak">0</span> วันติด
-                            </div>
-                            <button onclick="resetDailyHabits()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="เริ่มวันใหม่ (รีเซ็ตเช็กลิสต์)">
-                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="habit-list" class="space-y-2">
-                        <!-- Rendered by JS -->
-                    </div>
-
-                    <form onsubmit="addNewHabit(event)" class="flex gap-2 pt-1">
-                        <input type="text" id="new-habit-input" placeholder="เพิ่มภารกิจย่อยรายวัน..." class="flex-1 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1 shrink-0">
-                            <i data-lucide="plus" class="w-4 h-4"></i> เพิ่ม
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Quick Financial & Trading Snapshot (6 cols) -->
-                <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-500"></i>
-                                สรุปเงินทุน & พอร์ตปัจจุบัน
-                            </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">ภาพรวมเงินสำรองเข้า กทม. กระแสเงินสดเดือนนี้ และพอร์ต DCA</p>
-                        </div>
-                        <button onclick="switchView('cashflow')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
-                            บันทึกรายการ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">เงินสำรองเข้า กทม.</p>
-                            <p id="dash-bkk-fund" class="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">฿0</p>
-                            <p id="dash-bkk-pct" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">เป้า ฿30,000</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">มูลค่าพอร์ต DCA</p>
-                            <p id="dash-dca-val" class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 mt-0.5">฿0</p>
-                            <p id="dash-dca-pnl" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">ต้นทุน ฿0</p>
-                        </div>
-                        <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">กระแสเงินสดสุทธิเดือนนี้</p>
-                            <p id="dash-month-net" class="text-base sm:text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">฿0</p>
-                            <p id="dash-side-net" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">กำไรงานเสริม ฿0</p>
-                        </div>
-                    </div>
-
-                    <div class="relative h-40 w-full bg-slate-50 dark:bg-slate-800/40 rounded-xl p-2">
-                        <canvas id="dashOverviewChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== VIEW 2: CASHFLOW & SIDE-HUSTLE TRACKER ==================== -->
-        <div id="view-cashflow" class="app-view hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="wallet" class="w-5 h-5 text-emerald-500"></i>
-                        บัญชีรายรับ-รายจ่าย & คำนวณกำไรสุทธิงานเสริม (Cashflow Tracker)
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">แยกรายได้ประจำ งานวิ่งรถ/ร้านเหล้า ค่าน้ำมัน และเงินออมเข้า กทม. อย่างชัดเจน</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="openBkkGoalModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i data-lucide="target" class="w-4 h-4 text-emerald-500"></i> ตั้งเป้าเงินสำรอง กทม.
-                    </button>
-                    <button onclick="openTransactionModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i> บันทึกรายการใหม่
-                    </button>
-                </div>
-            </div>
-
-            <!-- 4 Financial Summary Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">รายรับรวมเดือนนี้</p>
-                    <h3 id="cf-total-income" class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">฿0</h3>
-                    <p id="cf-income-breakdown" class="text-[11px] text-slate-400 mt-1">ประจำ ฿0 | งานเสริม ฿0</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">รายจ่าย & ต้นทุนงานเดือนนี้</p>
-                    <h3 id="cf-total-expense" class="text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">฿0</h3>
-                    <p id="cf-expense-breakdown" class="text-[11px] text-slate-400 mt-1">กินอยู่ ฿0 | น้ำมัน/รถ ฿0</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">กำไรสุทธิงานเสริม (Net Side-Hustle)</p>
-                    <h3 id="cf-side-net" class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">฿0</h3>
-                    <p class="text-[11px] text-slate-400 mt-1">รายได้วิ่งงาน หักค่าน้ำมัน/ซ่อมรถ</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">กองทุนสำรองย้ายเข้า กทม.</p>
-                    <h3 id="cf-bkk-fund" class="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">฿0</h3>
-                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
-                        <div id="cf-bkk-bar" class="bg-amber-500 h-1.5 rounded-full" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chart & Transaction History -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Monthly Cashflow Chart (5 cols) -->
-                <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white">กราฟกระแสเงินสดรายเดือน (Monthly Cashflow)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบรายรับ รายจ่าย และเงินคงเหลือสุทธิ</p>
-                    </div>
-                    <div class="relative h-64 w-full">
-                        <canvas id="cashflowMonthlyChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Transaction Ledger (7 cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white">ประวัติรายการล่าสุด (Transaction Log)</h3>
-                        <select id="tx-month-filter" onchange="renderCashflowView()" class="text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
-                            <option value="all">ทุกเดือน</option>
-                        </select>
-                    </div>
-                    <div id="transaction-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
-                        <!-- Rendered by JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== VIEW 3: PROP FIRM & DCA PORTFOLIO ==================== -->
-        <div id="view-trading" class="app-view hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="candlestick-chart" class="w-5 h-5 text-amber-500"></i>
-                        พอร์ต Prop Firm & การลงทุนระยะยาว (DCA Portfolio)
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คุมวินัยความเสี่ยงในการสอบพอร์ต (FTMO / FundingPips) และนำกำไรมาต่อยอด DCA</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Prop Firm Tracker (6 cols) -->
-                <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span id="prop-firm-name" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">FundingPips / FTMO</span>
-                            <h3 id="prop-stage-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-1.5">Demo & เก็บสถิติระบบเทรด</h3>
-                        </div>
-                        <button onclick="openPropModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 transition">
-                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> อัปเดตพอร์ต
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">ขนาดพอร์ต</p>
-                            <p id="prop-account-size" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">$5,000</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">Win Rate</p>
-                            <p id="prop-winrate" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">52%</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">Max DD</p>
-                            <p id="prop-drawdown" class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">3.2%</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">Payout รวม</p>
-                            <p id="prop-total-payout" class="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">฿0</p>
-                        </div>
-                    </div>
-
-                    <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs text-slate-700 dark:text-slate-300">
-                        <strong>กฎเหล็กพอร์ต:</strong> <span id="prop-rule-note">-</span>
-                    </div>
-
-                    <!-- Pre-Trade Checklist -->
-                    <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> เช็กลิสต์ก่อนกดเทรด (Pre-Trade Discipline)
-                            </h4>
-                            <button onclick="resetTradeChecklist()" class="text-[11px] text-slate-400 hover:text-indigo-500 underline">รีเซ็ตเช็กลิสต์</button>
-                        </div>
-                        <div id="pretrade-list" class="space-y-2"></div>
-                        <div id="pretrade-verdict" class="p-2.5 rounded-xl text-xs font-semibold text-center bg-amber-50 text-amber-700"></div>
-                    </div>
-                </div>
-
-                <!-- Long-Term DCA Portfolio (6 cols) -->
-                <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">พอร์ตสะสมระยะยาว (DCA Portfolio)</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">เป้าหมายพอร์ตสะสม: <strong id="dca-goal-display" class="text-amber-600 dark:text-amber-400">฿100,000</strong></p>
-                        </div>
-                        <button onclick="openDcaModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold flex items-center gap-1 transition">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> บันทึก DCA
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">ต้นทุนสะสม</p>
-                            <p id="dca-total-cost" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">฿0</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">มูลค่าปัจจุบัน</p>
-                            <p id="dca-current-val" class="text-sm sm:text-base font-bold text-amber-600 dark:text-amber-400 mt-0.5">฿0</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                            <p class="text-[11px] text-slate-400">ผลตอบแทน (%)</p>
-                            <p id="dca-pnl-pct" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">+0.0%</p>
-                        </div>
-                    </div>
-
-                    <div class="relative h-48 w-full">
-                        <canvas id="dcaGrowthChart"></canvas>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">ประวัติการเติม DCA ล่าสุด</h4>
-                        <div id="dca-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== VIEW 4: 5-YEAR ROADMAP & MILESTONES ==================== -->
-        <div id="view-roadmap" class="app-view hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="map" class="w-5 h-5 text-indigo-500"></i>
-                        แผนชีวิต 5 ปี & เป้าหมายรายเฟส (5-Year Master Roadmap)
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ติ๊กเป้าหมายที่ทำสำเร็จ เพิ่ม/แก้ไขเป้าหมายใหม่ได้ตลอดเวลา</p>
-                </div>
-                <button onclick="openMilestoneModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition self-start sm:self-auto">
-                    <i data-lucide="plus" class="w-4 h-4"></i> เพิ่มเป้าหมายใหม่
-                </button>
-            </div>
-
-            <!-- Phase Filter Tabs -->
-            <div class="flex flex-wrap gap-2">
-                <button onclick="setPhaseFilter('all')" id="tab-all" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">ทั้งหมด (All Phases)</button>
-                <button onclick="setPhaseFilter('1')" id="tab-1" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 1: เรียนเทียบโอน (ปี 1-2.5)</button>
-                <button onclick="setPhaseFilter('2')" id="tab-2" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 2: ทำงาน กทม. (ปี 3-4)</button>
-                <button onclick="setPhaseFilter('3')" id="tab-3" class="phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Phase 3: สู่เกาหลีใต้ (ปี 5+)</button>
-            </div>
-
-            <div id="roadmap-container" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                <!-- Rendered by JS -->
-            </div>
-        </div>
-    </main>
-
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-4 h-16 px-1">
-        <button onclick="switchView('dashboard')" id="nav-mob-dashboard" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>ภาพรวม</span>
-        </button>
-        <button onclick="switchView('cashflow')" id="nav-mob-cashflow" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-            <i data-lucide="wallet" class="w-4 h-4"></i>
-            <span>บัญชี</span>
-        </button>
-        <button onclick="switchView('trading')" id="nav-mob-trading" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-            <i data-lucide="candlestick-chart" class="w-4 h-4"></i>
-            <span>พอร์ต/DCA</span>
-        </button>
-        <button onclick="switchView('roadmap')" id="nav-mob-roadmap" class="nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-            <i data-lucide="map" class="w-4 h-4"></i>
-            <span>แผน 5 ปี</span>
-        </button>
-    </nav>
-
-    <!-- ==================== MODALS ==================== -->
-
-    <!-- 1. Countdown Modal -->
-    <div id="countdown-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งวันที่เป้าหมายสำคัญ</h3>
-                <button onclick="closeModal('countdown-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="saveCountdowns(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-medium mb-1">1. วันเรียนจบเทียบโอน มทร.</label>
-                    <input type="date" id="cd-date-1" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">2. วันย้ายเข้าทำงาน กทม.</label>
-                    <input type="date" id="cd-date-2" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">3. วันสอบภาษา IELTS / TOPIK</label>
-                    <input type="date" id="cd-date-3" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('countdown-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกวันที่</button>
-                </div>
-            </form>
-        </div>
+<dialog id="dlg">
+  <form method="dialog" id="ghform">
+    <h2>ซิงก์ GitHub &amp; สำรองข้อมูล</h2>
+    <label>Owner<input name="owner" autocomplete="off"></label>
+    <label>Repository<input name="repo" autocomplete="off"></label>
+    <div class="row"><label style="flex:1">Branch<input name="branch"></label><label style="flex:1">ไฟล์<input name="path"></label></div>
+    <label>Personal access token (สิทธิ์ Contents: read &amp; write)<input name="token" type="password" autocomplete="off"></label>
+    <p class="note">Token เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ควรใช้ fine-grained token ที่เข้าถึงเฉพาะ repo นี้ และใช้ repo แบบ private เพราะไฟล์ข้อมูลจะอยู่ใน repo</p>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap">
+      <button class="btn" value="save">บันทึกและซิงก์</button>
+      <button class="btn ghost" type="button" data-act="export">ดาวน์โหลด JSON</button>
+      <button class="btn ghost" type="button" data-act="import">นำเข้า JSON</button>
+      <button class="btn ghost" type="button" data-act="clear">ล้างค่า GitHub</button>
+      <button class="btn ghost" value="cancel" style="margin-left:auto">ปิด</button>
     </div>
-
-    <!-- 2. Transaction Modal -->
-    <div id="transaction-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">บันทึกรายรับ-รายจ่าย / ออมเงิน</h3>
-                <button onclick="closeModal('transaction-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="saveTransaction(event)" class="space-y-3">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium mb-1">ประเภทรายการ</label>
-                        <select id="tx-type" onchange="updateTxCategoryOptions()" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                            <option value="income">รายรับ (+)</option>
-                            <option value="expense">รายจ่าย (-)</option>
-                            <option value="saving">เก็บเข้าทุน กทม.</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">วันที่</label>
-                        <input type="date" id="tx-date" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
-                    <select id="tx-category" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2"></select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">จำนวนเงิน (บาท)</label>
-                    <input type="number" id="tx-amount" min="1" step="any" required placeholder="0" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">บันทึกเพิ่มเติม (ไม่บังคับ)</label>
-                    <input type="text" id="tx-note" placeholder="เช่น วิ่ง Grab รอบเย็น 3 ชม." class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('transaction-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">บันทึกรายการ</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 3. BKK Fund Goal Modal -->
-    <div id="bkk-goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">ตั้งค่าเงินสำรองย้ายเข้า กทม.</h3>
-                <button onclick="closeModal('bkk-goal-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="saveBkkGoal(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-medium mb-1">เงินสำรองตั้งต้นที่มีอยู่แล้ว (บาท)</label>
-                    <input type="number" id="bkk-base-input" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">เป้าหมายเงินสำรองก่อนเข้า กทม. (บาท)</label>
-                    <input type="number" id="bkk-target-input" min="1000" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('bkk-goal-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">บันทึกเป้าหมาย</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 4. Prop Firm Modal -->
-    <div id="prop-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">อัปเดตสถานะพอร์ต Prop Firm</h3>
-                <button onclick="closeModal('prop-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="savePropData(event)" class="space-y-3">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium mb-1">กองทุน (Prop Firm)</label>
-                        <input type="text" id="prop-in-firm" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">ขนาดพอร์ต (Size)</label>
-                        <input type="text" id="prop-in-size" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">สถานะปัจจุบัน (Stage)</label>
-                    <select id="prop-in-stage" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                        <option value="Demo & เก็บสถิติระบบเทรด">Demo & เก็บสถิติระบบเทรด</option>
-                        <option value="Challenge Phase 1">Challenge Phase 1</option>
-                        <option value="Verification Phase 2">Verification Phase 2</option>
-                        <option value="Funded Account (พอร์ตจริง)">Funded Account (พอร์ตจริง)</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <div>
-                        <label class="block text-xs font-medium mb-1">Win Rate (%)</label>
-                        <input type="number" step="0.1" id="prop-in-winrate" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">Max DD (%)</label>
-                        <input type="number" step="0.1" id="prop-in-dd" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">Payout รวม (฿)</label>
-                        <input type="number" id="prop-in-payout" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">กติกาคุมความเสี่ยง</label>
-                    <input type="text" id="prop-in-note" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('prop-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกข้อมูล</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 5. DCA Modal -->
-    <div id="dca-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">บันทึกการลงทุน DCA & อัปเดตมูลค่าพอร์ต</h3>
-                <button onclick="closeModal('dca-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="saveDcaEntry(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-medium mb-1">สินทรัพย์ที่ลงทุน (Asset / ETF)</label>
-                    <input type="text" id="dca-in-asset" required placeholder="เช่น S&P500 / Nasdaq / Gold" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium mb-1">ยอดเงินเติม DCA รอบนี้ (฿)</label>
-                        <input type="number" id="dca-in-add" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">มูลค่าพอร์ตปัจจุบันทั้งหมด (฿)</label>
-                        <input type="number" id="dca-in-val" min="0" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">เป้าหมายพอร์ต DCA ระยะยาว (฿)</label>
-                    <input type="number" id="dca-in-goal" min="1000" required class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('dca-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white">บันทึกพอร์ต DCA</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 6. Milestone Modal -->
-    <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 id="milestone-modal-title" class="text-base font-bold text-slate-900 dark:text-white">เพิ่มเป้าหมายใหม่</h3>
-                <button onclick="closeModal('milestone-modal')" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <form onsubmit="saveMilestone(event)" class="space-y-3">
-                <input type="hidden" id="ms-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium mb-1">ช่วงเวลา (Phase)</label>
-                        <select id="ms-phase" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                            <option value="1">Phase 1 (ปี 1-2.5)</option>
-                            <option value="2">Phase 2 (ปี 3-4)</option>
-                            <option value="3">Phase 3 (ปี 5+)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
-                        <select id="ms-category" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                            <option value="Skill & Career">Skill & Career</option>
-                            <option value="Finance & Trading">Finance & Trading</option>
-                            <option value="Education & Language">Education & Language</option>
-                            <option value="Life & Health">Life & Health</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">ชื่อเป้าหมาย</label>
-                    <input type="text" id="ms-title" required placeholder="เช่น ทำโปรเจกต์วิเคราะห์ข้อมูลหุ้นด้วย Python" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium mb-1">รายละเอียดเพิ่มเติม</label>
-                    <textarea id="ms-desc" rows="2" placeholder="ระบุตัวชี้วัดความสำเร็จ..." class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('milestone-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">บันทึกเป้าหมาย</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 7. GitHub REST API Cloud Database & Offline Backup Modal -->
-    <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 my-auto">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="database" class="w-5 h-5 text-indigo-500"></i>
-                        ฐานข้อมูลกลาง GitHub (GitHub Cloud DB)
-                    </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">สร้างและเขียนทับไฟล์ข้อมูลเดิมใน Repository อัตโนมัติ เปิดซิงก์ได้ทั้งมือถือและคอม</p>
-                </div>
-                <button onclick="closeModal('github-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-
-            <!-- Live Sync Status & SHA Info -->
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                        <span class="font-semibold text-slate-700 dark:text-slate-200">สถานะการเชื่อมต่อ:</span>
-                        <span id="gh-modal-status" class="font-bold text-slate-500">ยังไม่ได้ตั้งค่า</span>
-                    </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                        ซิงก์ล่าสุด: <span id="gh-last-sync">-</span> | File SHA: <code id="gh-file-sha" class="font-mono text-indigo-600 dark:text-indigo-400">-</code>
-                    </div>
-                </div>
-                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <input type="checkbox" id="gh-auto-sync-toggle" onchange="toggleAutoSyncSetting()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
-                    <span class="font-medium text-slate-700 dark:text-slate-200">เขียนทับอัตโนมัติ (Auto-Save)</span>
-                </label>
-            </div>
-
-            <!-- GitHub Credentials Form -->
-            <form onsubmit="saveGithubConfig(event)" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">GitHub Username (Owner)</label>
-                        <input type="text" id="gh-owner" required placeholder="เช่น somchai-dev" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชื่อ Repository</label>
-                        <input type="text" id="gh-repo" required placeholder="เช่น life-roadmap-os" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Branch</label>
-                        <input type="text" id="gh-branch" required value="main" placeholder="main" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชื่อไฟล์ข้อมูล (Data File Path)</label>
-                        <input type="text" id="gh-path" required value="data.json" placeholder="data.json" class="w-full text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-                        GitHub Personal Access Token (PAT)
-                        <span class="text-[11px] font-normal text-slate-400">(เก็บเฉพาะในเบราว์เซอร์เครื่องนี้เท่านั้น)</span>
-                    </label>
-                    <input type="password" id="gh-token" required placeholder="github_pat_... หรือ ghp_..." class="w-full text-xs sm:text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
-                    <p class="text-[11px] text-slate-400 mt-1">แนะนำใช้ Fine-grained Token ที่เปิดสิทธิ์ <strong>Contents: Read and write</strong> เฉพาะ Repository นี้</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="link" class="w-3.5 h-3.5"></i> เชื่อมต่อ & สร้างไฟล์อัตโนมัติ
-                    </button>
-                    <button type="button" onclick="pullFromGithub(false)" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="ดึงข้อมูลล่าสุดจาก GitHub มาแสดง">
-                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> ดึงข้อมูลล่าสุด
-                    </button>
-                    <button type="button" onclick="pushToGithub(false)" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="เขียนทับไฟล์เดิมบน GitHub ทันที">
-                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> บันทึกทับไฟล์เดิม
-                    </button>
-                </div>
-            </form>
-
-            <!-- Delete Remote File & Offline Backup -->
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <button type="button" onclick="confirmDeleteGithubFile()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบไฟล์ข้อมูลเดิมบน GitHub (Delete File)
-                    </button>
-                    <button type="button" onclick="disconnectGithub()" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline">
-                        ล้างค่า Token ออกจากเครื่องนี้
-                    </button>
-                </div>
-
-                <!-- Offline Reports & Backup -->
-                <div class="grid grid-cols-3 gap-2 pt-1">
-                    <button type="button" onclick="exportMarkdownReport()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
-                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-violet-500"></i> รายงาน (.MD)
-                    </button>
-                    <button type="button" onclick="exportTransactionsCSV()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
-                        <i data-lucide="table" class="w-3.5 h-3.5 text-amber-500"></i> บัญชี (.CSV)
-                    </button>
-                    <label class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition">
-                        <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-500"></i> นำเข้า JSON
-                        <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
-                    </label>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification & Confirmation Dialog -->
-    <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-            <h4 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white">ยืนยันการทำรายการ</h4>
-            <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeModal('confirm-modal')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">ยกเลิก</button>
-                <button id="confirm-yes-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white">ยืนยัน</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Application Logic & GitHub REST API Cloud Database Engine -->
-    <script>
-        // Default Initial State tailored to User's 5-Year Journey
-        const DEFAULT_STATE = {
-            currentPhase: "1",
-            lastUpdated: new Date().toISOString(),
-            countdowns: [
-                { id: "cd1", label: "เรียนจบเทียบโอน มทร.", date: "2028-10-31" },
-                { id: "cd2", label: "ย้ายเข้าทำงาน กทม.", date: "2029-01-15" },
-                { id: "cd3", label: "สอบ IELTS / TOPIK", date: "2030-06-30" }
-            ],
-            energy: {
-                sleepHours: 6.5,
-                workHours: 11.5
-            },
-            bkkFundBase: 4000,
-            bkkFundTarget: 30000,
-            transactions: [
-                { id: "tx1", date: new Date().toISOString().slice(0, 10), type: "income", category: "รายได้ประจำ (ร้านเหล้า/พาร์ทไทม์)", amount: 9000, note: "เงินเดือนฐานหลัก" },
-                { id: "tx2", date: new Date().toISOString().slice(0, 10), type: "expense", category: "รายจ่ายจำเป็นคงที่ (ที่พัก/อาหาร)", amount: 5000, note: "ค่าใช้จ่ายคงที่รายเดือน" }
-            ],
-            propFirm: {
-                firm: "FundingPips / FTMO",
-                size: "$5,000",
-                stage: "Demo & เก็บสถิติระบบเทรด",
-                winRate: 52,
-                maxDD: 3.2,
-                totalPayout: 0,
-                note: "ไม่ใช้เงินค่ากินอยู่ 5,000 บาทมาสอบพอร์ต คุมความเสี่ยงไม่เกิน 1% ต่อไม้"
-            },
-            preTradeChecklist: [
-                { id: "pt1", text: "เมื่อคืนนอนหลับเพียงพอ ไม่เบลอหรือล้าจากงานดึก", checked: false },
-                { id: "pt2", text: "ยอมรับความเสี่ยง (Stop Loss) ไม่เกิน 1% ของพอร์ตได้จริง", checked: false },
-                { id: "pt3", text: "มี Setup ตรงตามแผน ไม่ได้เทรดเพราะอยากเอาคืน (Revenge Trade)", checked: false }
-            ],
-            dcaPortfolio: {
-                goal: 100000,
-                totalCost: 0,
-                currentValue: 0,
-                history: []
-            },
-            habits: [
-                { id: "h1", text: "พักผ่อนให้เพียงพอ (ไม่นอนดึกเกินขีดจำกัดจนสมองล้า)", done: false },
-                { id: "h2", text: "ฝึกสกิล Financial Data / Coding (SQL, Python 30-45 นาที)", done: false },
-                { id: "h3", text: "ทบทวนภาษาอังกฤษ / ศัพท์สาย Data & Finance (20 นาที)", done: false },
-                { id: "h4", text: "จดบันทึกรายรับ-รายจ่าย และสรุปผลเทรดด้วยเหตุผล", done: false }
-            ],
-            habitStreak: 1,
-            milestones: [
-                { id: "m1", phase: "1", category: "Life & Health", title: "ปรับตารางงานและเวลาพักผ่อนให้สมดุล (ลดความล้าสะสม)", desc: "จัดสรรเวลาหลังเลิกเรียน 16:30 น. ให้มีช่วงพักและฝึกสกิลก่อนทำงาน", done: false },
-                { id: "m2", phase: "1", category: "Skill & Career", title: "เชี่ยวชาญ SQL, Python (Pandas) และ Power BI / Tableau", desc: "ดึงข้อมูล ทำความสะอาดข้อมูล และสร้าง Financial Dashboard ได้จริง", done: false },
-                { id: "m3", phase: "1", category: "Skill & Career", title: "สร้าง Portfolio โปรเจกต์วิเคราะห์ข้อมูลการเงิน 2-3 ชิ้น", desc: "เช่น วิเคราะห์งบการเงินหุ้น หรือจำลองผลตอบแทนการลงทุน DCA", done: false },
-                { id: "m4", phase: "1", category: "Finance & Trading", title: "สะสมเงินสำรองย้ายเข้ากรุงเทพฯ ให้ครบ 30,000 บาท", desc: "ครอบคลุมค่ามัดจำหอพัก ค่าเดินทาง และค่ากินอยู่เดือนแรกใน กทม.", done: false },
-                { id: "m5", phase: "1", category: "Education & Language", title: "สำเร็จการศึกษาระดับปริญญาตรี (หลักสูตรเทียบโอน มทร.)", desc: "จบภายใน 2-2.5 ปี พร้อมเรซูเม่สาย Financial Data Analyst", done: false },
-                { id: "m6", phase: "2", category: "Skill & Career", title: "ได้งานตำแหน่ง Financial Data Analyst / Data Analyst ใน กทม.", desc: "เก็บประสบการณ์ทำงานจริงในองค์กรสายการเงิน ฟินเทค หรือธนาคาร", done: false },
-                { id: "m7", phase: "2", category: "Finance & Trading", title: "เดินหน้า DCA พอร์ตลงทุนระยะยาวอย่างสม่ำเสมอทุกเดือน", desc: "หักเงินออมลงทุนทันทีที่เงินเดือนออก สร้างฐานความมั่งคั่งระยะยาว", done: false },
-                { id: "m8", phase: "2", category: "Finance & Trading", title: "สอบผ่านพอร์ต Prop Firm (FTMO / FundingPips) ด้วยเงินเย็น", desc: "บริหารความเสี่ยงตามกฎอย่างเคร่งครัด และถอนกำไรมาสมทบพอร์ต DCA", done: false },
-                { id: "m9", phase: "2", category: "Education & Language", title: "สอบวัดระดับภาษาอังกฤษ (TOEIC 750+ หรือ IELTS 6.5+)", desc: "เตรียมคุณสมบัติภาษาอังกฤษให้พร้อมสำหรับบริษัทข้ามชาติและทุนเรียนต่อ", done: false },
-                { id: "m10", phase: "3", category: "Education & Language", title: "เตรียมภาษาเกาหลี (TOPIK) และเส้นทางงาน/ทุนเรียนต่อเกาหลีใต้", desc: "ศึกษาทุน GKS / ทุนวิจัยสาย Data หรือตำแหน่งงาน Tech ในเกาหลีใต้", done: false },
-                { id: "m11", phase: "3", category: "Skill & Career", title: "ยื่นสมัครงานสาย Data/Finance หรือเรียนต่อที่ประเทศเกาหลีใต้", desc: "ใช้ประสบการณ์ทำงาน 2 ปีในไทย + พอร์ตโปรเจกต์เป็นจุดแข็งหลัก", done: false },
-                { id: "m12", phase: "3", category: "Finance & Trading", title: "มีกระแสเงินสดหลายทางและพอร์ตลงทุนที่เติบโตอย่างยั่งยืน", desc: "บรรลุเป้าหมายความมั่นคงทางการเงินและใช้ชีวิตที่เกาหลีใต้ได้ตามฝัน", done: false }
-            ]
-        };
-
-        const LOCAL_DATA_KEY = 'life_os_5yr_state_v2';
-        const GH_CONFIG_KEY = 'life_os_gh_config_v1';
-
-        let appState = loadLocalState();
-        let ghConfig = loadGhConfig();
-        let activeView = "dashboard";
-        let currentPhaseFilter = "all";
-        let charts = { dash: null, cashflow: null, dca: null };
-        let isDark = false;
-        let isPushingToGh = false;
-        let hasPendingGhPush = false;
-        let currentFileSha = null;
-
-        function loadLocalState() {
-            try {
-                const raw = localStorage.getItem(LOCAL_DATA_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return { ...structuredClone(DEFAULT_STATE), ...parsed };
-                }
-            } catch (e) {
-                console.warn('Error loading local state:', e);
-            }
-            return structuredClone(DEFAULT_STATE);
-        }
-
-        function loadGhConfig() {
-            try {
-                const raw = localStorage.getItem(GH_CONFIG_KEY);
-                if (raw) {
-                    return JSON.parse(raw);
-                }
-            } catch (e) {
-                console.warn('Error loading GitHub config:', e);
-            }
-            return { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', autoSync: true };
-        }
-
-        function isGhConfigured() {
-            return Boolean(ghConfig && ghConfig.owner && ghConfig.repo && ghConfig.path && ghConfig.token);
-        }
-
-        // UTF-8 Safe Base64 Encoding & Decoding for Thai Characters
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let binary = '';
-            for (let i = 0; i < bytes.byteLength; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            return btoa(binary);
-        }
-
-        function base64ToUtf8(base64) {
-            const cleanBase64 = base64.replace(/\s/g, '');
-            const binary = atob(cleanBase64);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) {
-                bytes[i] = binary.charCodeAt(i);
-            }
-            return new TextDecoder('utf-8').decode(bytes);
-        }
-
-        function getGhApiUrl() {
-            const cleanPath = ghConfig.path.replace(/^\/+/, '');
-            return `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner.trim())}/${encodeURIComponent(ghConfig.repo.trim())}/contents/${cleanPath}`;
-        }
-
-        function updateSyncUI(status, text, sha = null) {
-            const dot = document.getElementById('sync-dot');
-            const label = document.getElementById('sync-text');
-            const modalStatus = document.getElementById('gh-modal-status');
-            const lastSyncEl = document.getElementById('gh-last-sync');
-            const shaEl = document.getElementById('gh-file-sha');
-
-            if (sha) {
-                currentFileSha = sha;
-                if (shaEl) shaEl.textContent = sha.slice(0, 10) + '...';
-            }
-
-            if (dot && label) {
-                dot.className = 'w-2 h-2 rounded-full transition-colors';
-                if (status === 'synced') {
-                    dot.classList.add('bg-emerald-500');
-                    label.textContent = text || 'ซิงก์ GitHub แล้ว';
-                } else if (status === 'syncing') {
-                    dot.classList.add('bg-amber-500', 'animate-pulse');
-                    label.textContent = text || 'กำลังซิงก์...';
-                } else if (status === 'error') {
-                    dot.classList.add('bg-rose-500');
-                    label.textContent = text || 'ซิงก์ผิดพลาด';
-                } else {
-                    dot.classList.add('bg-slate-400');
-                    label.textContent = text || 'ยังไม่เชื่อม GitHub';
-                }
-            }
-
-            if (modalStatus) {
-                modalStatus.textContent = text || status;
-                modalStatus.className = 'font-bold ' + (
-                    status === 'synced' ? 'text-emerald-600 dark:text-emerald-400' :
-                    status === 'syncing' ? 'text-amber-600 dark:text-amber-400' :
-                    status === 'error' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'
-                );
-            }
-            if (lastSyncEl && status === 'synced') {
-                lastSyncEl.textContent = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            }
-        }
-
-        // Pull latest data.json from GitHub
-        window.pullFromGithub = async function(silent = false) {
-            if (!isGhConfigured()) {
-                if (!silent) openGithubModal();
-                return false;
-            }
-            updateSyncUI('syncing', 'กำลังดึงข้อมูล...');
-            try {
-                const url = `${getGhApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_t=${Date.now()}`;
-                const response = await fetch(url, {
-                    headers: {
-                        'Authorization': `Bearer ${ghConfig.token.trim()}`,
-                        'Accept': 'application/vnd.github+json',
-                        'X-GitHub-Api-Version': '2022-11-28'
-                    }
-                });
-
-                if (response.status === 404) {
-                    currentFileSha = null;
-                    updateSyncUI('syncing', 'ไม่พบไฟล์ สร้างใหม่อัตโนมัติ...');
-                    await pushToGithub(silent, true);
-                    return true;
-                }
-
-                if (!response.ok) {
-                    const errData = await response.json().catch(() => ({}));
-                    throw new Error(errData.message || `HTTP ${response.status}`);
-                }
-
-                const fileData = await response.json();
-                const decodedStr = base64ToUtf8(fileData.content);
-                const remoteState = JSON.parse(decodedStr);
-
-                appState = { ...structuredClone(DEFAULT_STATE), ...remoteState };
-                localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
-                renderAll();
-                updateSyncUI('synced', `ซิงก์แล้ว (${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })})`, fileData.sha);
-                if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก ${ghConfig.path} สำเร็จ!`, 'success');
-                return true;
-            } catch (err) {
-                console.error('GitHub Pull Error:', err);
-                updateSyncUI('error', 'เชื่อมต่อไม่สำเร็จ');
-                if (!silent) showToast(`ดึงข้อมูลจาก GitHub ไม่สำเร็จ: ${err.message}`, 'error');
-                return false;
-            }
-        };
-
-        // Push & Overwrite existing data.json on GitHub (or create if missing)
-        window.pushToGithub = async function(silent = false, isCreating = false) {
-            if (!isGhConfigured()) {
-                if (!silent) openGithubModal();
-                return;
-            }
-            if (isPushingToGh) {
-                hasPendingGhPush = true;
-                return;
-            }
-            isPushingToGh = true;
-            updateSyncUI('syncing', isCreating ? 'กำลังสร้างไฟล์...' : 'กำลังบันทึกอัตโนมัติ...');
-            try {
-                // Always check latest SHA before PUT to safely overwrite existing file without 409 conflict
-                let latestSha = currentFileSha;
-                const checkUrl = `${getGhApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_t=${Date.now()}`;
-                const checkRes = await fetch(checkUrl, {
-                    headers: {
-                        'Authorization': `Bearer ${ghConfig.token.trim()}`,
-                        'Accept': 'application/vnd.github+json',
-                        'X-GitHub-Api-Version': '2022-11-28'
-                    }
-                });
-                if (checkRes.ok) {
-                    const existingFile = await checkRes.json();
-                    latestSha = existingFile.sha;
-                } else if (checkRes.status === 404) {
-                    latestSha = null;
-                }
-
-                appState.lastUpdated = new Date().toISOString();
-                const jsonString = JSON.stringify(appState, null, 2);
-                const payload = {
-                    message: latestSha ? `Update ${ghConfig.path} via Life OS` : `Create ${ghConfig.path} via Life OS`,
-                    content: utf8ToBase64(jsonString),
-                    branch: ghConfig.branch || 'main'
-                };
-                if (latestSha) {
-                    payload.sha = latestSha;
-                }
-
-                const putRes = await fetch(getGhApiUrl(), {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${ghConfig.token.trim()}`,
-                        'Accept': 'application/vnd.github+json',
-                        'Content-Type': 'application/json',
-                        'X-GitHub-Api-Version': '2022-11-28'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!putRes.ok) {
-                    const errData = await putRes.json().catch(() => ({}));
-                    throw new Error(errData.message || `HTTP ${putRes.status}`);
-                }
-
-                const result = await putRes.json();
-                const newSha = result.content ? result.content.sha : null;
-                localStorage.setItem(LOCAL_DATA_KEY, jsonString);
-                updateSyncUI('synced', `บันทึกอัตโนมัติแล้ว (${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})`, newSha);
-                if (!silent) showToast(latestSha ? `เขียนทับไฟล์ ${ghConfig.path} บน GitHub สำเร็จ!` : `สร้างไฟล์ ${ghConfig.path} บน GitHub สำเร็จ!`, 'success');
-            } catch (err) {
-                console.error('GitHub Push Error:', err);
-                updateSyncUI('error', 'บันทึกไม่สำเร็จ');
-                if (!silent) showToast(`บันทึกขึ้น GitHub ไม่สำเร็จ: ${err.message}`, 'error');
-            } finally {
-                isPushingToGh = false;
-                if (hasPendingGhPush) {
-                    hasPendingGhPush = false;
-                    pushToGithub(true);
-                }
-            }
-        };
-
-        // Delete Remote File on GitHub
-        window.confirmDeleteGithubFile = function() {
-            if (!isGhConfigured()) {
-                showToast('กรุณาตั้งค่าการเชื่อมต่อ GitHub ก่อน', 'warning');
-                return;
-            }
-            openConfirmDialog(
-                'ลบไฟล์ข้อมูลเดิมบน GitHub',
-                `คุณต้องการลบไฟล์ "${ghConfig.path}" ออกจาก Repository "${ghConfig.owner}/${ghConfig.repo}" และรีเซ็ตข้อมูลเริ่มต้นใหม่ใช่หรือไม่?`,
-                async () => {
-                    updateSyncUI('syncing', 'กำลังลบไฟล์เดิม...');
-                    try {
-                        const checkUrl = `${getGhApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_t=${Date.now()}`;
-                        const checkRes = await fetch(checkUrl, {
-                            headers: {
-                                'Authorization': `Bearer ${ghConfig.token.trim()}`,
-                                'Accept': 'application/vnd.github+json',
-                                'X-GitHub-Api-Version': '2022-11-28'
-                            }
-                        });
-                        if (checkRes.status === 404) {
-                            currentFileSha = null;
-                            document.getElementById('gh-file-sha').textContent = '-';
-                            showToast('ไม่พบไฟล์นี้บน GitHub แล้ว', 'info');
-                            updateSyncUI('idle', 'ไม่พบไฟล์บน GitHub');
-                            return;
-                        }
-                        const existingFile = await checkRes.json();
-                        const delRes = await fetch(getGhApiUrl(), {
-                            method: 'DELETE',
-                            headers: {
-                                'Authorization': `Bearer ${ghConfig.token.trim()}`,
-                                'Accept': 'application/vnd.github+json',
-                                'Content-Type': 'application/json',
-                                'X-GitHub-Api-Version': '2022-11-28'
-                            },
-                            body: JSON.stringify({
-                                message: `Delete ${ghConfig.path} via Life OS`,
-                                sha: existingFile.sha,
-                                branch: ghConfig.branch || 'main'
-                            })
-                        });
-                        if (!delRes.ok) {
-                            const errData = await delRes.json().catch(() => ({}));
-                            throw new Error(errData.message || `HTTP ${delRes.status}`);
-                        }
-                        currentFileSha = null;
-                        document.getElementById('gh-file-sha').textContent = '-';
-                        appState = structuredClone(DEFAULT_STATE);
-                        localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
-                        renderAll();
-                        updateSyncUI('idle', 'ลบไฟล์เดิมแล้ว');
-                        showToast(`ลบไฟล์ ${ghConfig.path} เดิมออกจาก GitHub เรียบร้อยแล้ว!`, 'success');
-                    } catch (err) {
-                        console.error('Delete GitHub File Error:', err);
-                        updateSyncUI('error', 'ลบไฟล์ไม่สำเร็จ');
-                        showToast(`ลบไฟล์ไม่สำเร็จ: ${err.message}`, 'error');
-                    }
-                }
-            );
-        };
-
-        // Save State Helper (Local + Immediate Auto-Overwrite to GitHub)
-        function saveStateToCloud() {
-            appState.lastUpdated = new Date().toISOString();
-            localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(appState));
-            renderAll();
-
-            if (isGhConfigured() && ghConfig.autoSync !== false) {
-                pushToGithub(true);
-            }
-        }
-
-        // GitHub Config Modal Controls
-        window.openGithubModal = function() {
-            document.getElementById('gh-owner').value = ghConfig.owner || '';
-            document.getElementById('gh-repo').value = ghConfig.repo || '';
-            document.getElementById('gh-branch').value = ghConfig.branch || 'main';
-            document.getElementById('gh-path').value = ghConfig.path || 'data.json';
-            document.getElementById('gh-token').value = ghConfig.token || '';
-            document.getElementById('gh-auto-sync-toggle').checked = ghConfig.autoSync !== false;
-            if (currentFileSha) {
-                document.getElementById('gh-file-sha').textContent = currentFileSha.slice(0, 10) + '...';
-            }
-            openModal('github-modal');
-        };
-
-        window.saveGithubConfig = async function(e) {
-            e.preventDefault();
-            ghConfig = {
-                owner: document.getElementById('gh-owner').value.trim(),
-                repo: document.getElementById('gh-repo').value.trim(),
-                branch: document.getElementById('gh-branch').value.trim() || 'main',
-                path: document.getElementById('gh-path').value.trim() || 'data.json',
-                token: document.getElementById('gh-token').value.trim(),
-                autoSync: document.getElementById('gh-auto-sync-toggle').checked
-            };
-            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
-            await pullFromGithub(false);
-        };
-
-        window.toggleAutoSyncSetting = function() {
-            ghConfig.autoSync = document.getElementById('gh-auto-sync-toggle').checked;
-            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
-            showToast(ghConfig.autoSync ? 'เปิดบันทึกเขียนทับอัตโนมัติแล้ว' : 'ปิดบันทึกอัตโนมัติชั่วคราว', 'info');
-        };
-
-        window.disconnectGithub = function() {
-            localStorage.removeItem(GH_CONFIG_KEY);
-            ghConfig = { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', autoSync: true };
-            currentFileSha = null;
-            document.getElementById('gh-owner').value = '';
-            document.getElementById('gh-repo').value = '';
-            document.getElementById('gh-token').value = '';
-            document.getElementById('gh-file-sha').textContent = '-';
-            updateSyncUI('idle', 'ยังไม่เชื่อม GitHub');
-            showToast('ล้างค่า Token ออกจากเครื่องนี้เรียบร้อยแล้ว', 'info');
-        };
-
-        // Theme Management
-        function initTheme() {
-            const savedTheme = localStorage.getItem('life_os_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                isDark = true;
-                document.documentElement.classList.add('dark');
-            }
-        }
-
-        window.toggleTheme = function() {
-            isDark = !isDark;
-            document.documentElement.classList.toggle('dark', isDark);
-            localStorage.setItem('life_os_theme', isDark ? 'dark' : 'light');
-            renderCharts();
-        };
-
-        // View Navigation
-        window.switchView = function(viewName) {
-            activeView = viewName;
-            document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-desk-btn').forEach(btn => {
-                btn.className = "nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5";
-            });
-            const activeDesk = document.getElementById(`nav-desk-${viewName}`);
-            if (activeDesk) {
-                activeDesk.className = "nav-desk-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5";
-            }
-
-            document.querySelectorAll('.nav-mob-btn').forEach(btn => {
-                btn.className = "nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400";
-            });
-            const activeMob = document.getElementById(`nav-mob-${viewName}`);
-            if (activeMob) {
-                activeMob.className = "nav-mob-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400";
-            }
-
-            renderCharts();
-            if (window.lucide) lucide.createIcons();
-        };
-
-        // Modals & Confirmation
-        window.openModal = function(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.remove('hidden');
-            el.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
-        };
-
-        window.closeModal = function(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-        };
-
-        function openConfirmDialog(title, message, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            const yesBtn = document.getElementById('confirm-yes-btn');
-            const newBtn = yesBtn.cloneNode(true);
-            yesBtn.parentNode.replaceChild(newBtn, yesBtn);
-            newBtn.addEventListener('click', () => {
-                closeModal('confirm-modal');
-                onConfirm();
-            });
-            openModal('confirm-modal');
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                warning: 'bg-amber-500 text-slate-950',
-                info: 'bg-slate-800 text-white dark:bg-slate-700'
-            };
-            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        // Formatting Helpers
-        function formatTHB(num) {
-            return '฿' + Number(num || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        // Financial Calculations
-        function computeFinancialStats() {
-            const now = new Date();
-            const curMonth = now.toISOString().slice(0, 7);
-
-            let monthFixedIncome = 0;
-            let monthSideIncome = 0;
-            let monthLivingExp = 0;
-            let monthSideCost = 0;
-            let totalSavedToBkk = Number(appState.bkkFundBase || 0);
-
-            const monthlyMap = {};
-
-            (appState.transactions || []).forEach(tx => {
-                const amt = Number(tx.amount || 0);
-                const ym = (tx.date || '').slice(0, 7);
-                if (ym) {
-                    if (!monthlyMap[ym]) monthlyMap[ym] = { income: 0, expense: 0, net: 0 };
-                    if (tx.type === 'income') {
-                        monthlyMap[ym].income += amt;
-                        monthlyMap[ym].net += amt;
-                    } else if (tx.type === 'expense') {
-                        monthlyMap[ym].expense += amt;
-                        monthlyMap[ym].net -= amt;
-                    }
-                }
-
-                if (tx.type === 'saving') {
-                    totalSavedToBkk += amt;
-                }
-
-                if (ym === curMonth) {
-                    if (tx.type === 'income') {
-                        if (tx.category.includes('งานเสริม') || tx.category.includes('Grab') || tx.category.includes('Prop')) {
-                            monthSideIncome += amt;
-                        } else {
-                            monthFixedIncome += amt;
-                        }
-                    } else if (tx.type === 'expense') {
-                        if (tx.category.includes('น้ำมัน') || tx.category.includes('ต้นทุนงาน')) {
-                            monthSideCost += amt;
-                        } else {
-                            monthLivingExp += amt;
-                        }
-                    }
-                }
-            });
-
-            const monthTotalIncome = monthFixedIncome + monthSideIncome;
-            const monthTotalExpense = monthLivingExp + monthSideCost;
-            const monthNet = monthTotalIncome - monthTotalExpense;
-            const sideHustleNet = monthSideIncome - monthSideCost;
-
-            return {
-                curMonth,
-                monthFixedIncome,
-                monthSideIncome,
-                monthTotalIncome,
-                monthLivingExp,
-                monthSideCost,
-                monthTotalExpense,
-                monthNet,
-                sideHustleNet,
-                totalSavedToBkk,
-                monthlyMap
-            };
-        }
-
-        // Render All Components
-        function renderAll() {
-            renderDashboard();
-            renderCashflowView();
-            renderTradingView();
-            renderRoadmapView();
-            renderCharts();
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function renderDashboard() {
-            // 1. Countdowns
-            const cdGrid = document.getElementById('countdown-grid');
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            cdGrid.innerHTML = (appState.countdowns || []).map(cd => {
-                const target = new Date(cd.date);
-                target.setHours(0, 0, 0, 0);
-                const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-                const isPast = diffDays <= 0;
-                const monthsLeft = Math.max(0, Math.floor(diffDays / 30));
-
-                return `
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex flex-col justify-between">
-                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 line-clamp-1">${escapeHtml(cd.label)}</span>
-                        <div class="my-2">
-                            <span class="text-2xl font-bold ${isPast ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">
-                                ${isPast ? 'ถึงกำหนดแล้ว!' : diffDays.toLocaleString()}
-                            </span>
-                            ${!isPast ? '<span class="text-xs text-slate-500 dark:text-slate-400 ml-1">วัน</span>' : ''}
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-400">
-                            <span>${cd.date}</span>
-                            <span>${isPast ? 'สำเร็จ' : `~${monthsLeft} เดือน`}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // 2. Burnout Guard
-            const sleep = Number(appState.energy?.sleepHours ?? 6.5);
-            const work = Number(appState.energy?.workHours ?? 11.5);
-            document.getElementById('sleep-hours-input').value = sleep;
-            document.getElementById('work-hours-input').value = work;
-
-            const badge = document.getElementById('burnout-badge');
-            const advice = document.getElementById('burnout-advice');
-
-            if (sleep < 5.5 || work >= 14) {
-                badge.textContent = "เสี่ยงหมดไฟ (High Fatigue)";
-                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300";
-                advice.innerHTML = `<strong>คำเตือน:</strong> ร่างกายล้าสะสม (นอน ${sleep} ชม. / ทำงาน+เรียน ${work} ชม.) <strong>ควรงดเปิดกราฟเทรดวันนี้</strong> เน้นพักผ่อนและทำภารกิจเบาๆ แค่ 15-20 นาทีพอครับ`;
-            } else if (sleep < 6.5 || work >= 12) {
-                badge.textContent = "เริ่มล้า (Moderate)";
-                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300";
-                advice.innerHTML = `<strong>คำแนะนำ:</strong> ตารางค่อนข้างแน่น ควรกันเวลาฝึกสกิล Data/อังกฤษ แค่ <strong>45 นาที</strong> หลังเลิกเรียน แล้วรีบพักผ่อนให้ครบ 7 ชม. เพื่อรักษาพลังสมองระยะยาว`;
-            } else {
-                badge.textContent = "สมดุลดี (Optimal)";
-                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300";
-                advice.innerHTML = `<strong>ยอดเยี่ยม:</strong> ชั่วโมงพักผ่อนเพียงพอ (${sleep} ชม.) สมองพร้อมสำหรับการฝึกเขียนโค้ด Data, ทบทวนภาษา และวางแผนพอร์ตอย่างมีวินัยครับ`;
-            }
-
-            // 3. Phase Select & 4 Core Pillars
-            document.getElementById('current-phase-select').value = appState.currentPhase || "1";
-            const stats = computeFinancialStats();
-            const milestones = appState.milestones || [];
-
-            const calcCatPct = (cat) => {
-                const items = milestones.filter(m => m.category === cat);
-                if (!items.length) return 0;
-                return Math.round((items.filter(m => m.done).length / items.length) * 100);
-            };
-
-            const bkkPct = Math.min(100, Math.round((stats.totalSavedToBkk / Math.max(1, appState.bkkFundTarget)) * 100));
-            const dcaPct = Math.min(100, Math.round(((appState.dcaPortfolio?.currentValue || 0) / Math.max(1, appState.dcaPortfolio?.goal || 100000)) * 100));
-            const skillPct = calcCatPct("Skill & Career");
-            const langPct = calcCatPct("Education & Language");
-
-            const pillars = [
-                { title: "1. เงินสำรองย้ายเข้า กทม.", sub: `${formatTHB(stats.totalSavedToBkk)} / ${formatTHB(appState.bkkFundTarget)}`, pct: bkkPct, color: "bg-emerald-500", icon: "piggy-bank" },
-                { title: "2. ทักษะ Financial Data", sub: "SQL, Python, Portfolio", pct: skillPct, color: "bg-indigo-500", icon: "code-2" },
-                { title: "3. พอร์ตลงทุน DCA ระยะยาว", sub: `${formatTHB(appState.dcaPortfolio?.currentValue || 0)} / ${formatTHB(appState.dcaPortfolio?.goal || 100000)}`, pct: dcaPct, color: "bg-amber-500", icon: "trending-up" },
-                { title: "4. ภาษา & เส้นทางเกาหลี", sub: "ปริญญาตรี + IELTS / TOPIK", pct: langPct, color: "bg-violet-500", icon: "globe" }
-            ];
-
-            document.getElementById('four-pillars-grid').innerHTML = pillars.map(p => `
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                            <i data-lucide="${p.icon}" class="w-4 h-4 text-slate-500"></i> ${p.title}
-                        </span>
-                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${p.pct}%</span>
-                    </div>
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                        <div class="${p.color} h-2 rounded-full transition-all duration-500" style="width: ${p.pct}%"></div>
-                    </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">${p.sub}</p>
-                </div>
-            `).join('');
-
-            // 4. Daily Habits
-            document.getElementById('habit-streak').textContent = appState.habitStreak || 0;
-            document.getElementById('habit-list').innerHTML = (appState.habits || []).map(h => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${h.done ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-900/50' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800'}">
-                    <label class="flex items-center gap-2.5 cursor-pointer flex-1 select-none">
-                        <input type="checkbox" ${h.done ? 'checked' : ''} onchange="toggleHabit('${h.id}')" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
-                        <span class="text-xs sm:text-sm ${h.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(h.text)}</span>
-                    </label>
-                    <button onclick="deleteHabit('${h.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-                </div>
-            `).join('');
-
-            // 5. Quick Snapshot Cards
-            document.getElementById('dash-bkk-fund').textContent = formatTHB(stats.totalSavedToBkk);
-            document.getElementById('dash-bkk-pct').textContent = `เป้า ${formatTHB(appState.bkkFundTarget)} (${bkkPct}%)`;
-
-            const dcaVal = appState.dcaPortfolio?.currentValue || 0;
-            const dcaCost = appState.dcaPortfolio?.totalCost || 0;
-            document.getElementById('dash-dca-val').textContent = formatTHB(dcaVal);
-            document.getElementById('dash-dca-pnl').textContent = `ต้นทุน ${formatTHB(dcaCost)}`;
-
-            document.getElementById('dash-month-net').textContent = formatTHB(stats.monthNet);
-            document.getElementById('dash-side-net').textContent = `กำไรงานเสริม ${formatTHB(stats.sideHustleNet)}`;
-        }
-
-        // Dashboard Actions
-        window.updateEnergyCheck = function() {
-            appState.energy = {
-                sleepHours: parseFloat(document.getElementById('sleep-hours-input').value) || 0,
-                workHours: parseFloat(document.getElementById('work-hours-input').value) || 0
-            };
-            saveStateToCloud();
-        };
-
-        window.updateCurrentPhase = function(val) {
-            appState.currentPhase = val;
-            saveStateToCloud();
-        };
-
-        window.toggleHabit = function(id) {
-            const item = appState.habits.find(h => h.id === id);
-            if (item) {
-                item.done = !item.done;
-                saveStateToCloud();
-            }
-        };
-
-        window.addNewHabit = function(e) {
-            e.preventDefault();
-            const input = document.getElementById('new-habit-input');
-            const text = input.value.trim();
-            if (!text) return;
-            appState.habits.push({ id: 'h_' + Date.now(), text, done: false });
-            input.value = '';
-            saveStateToCloud();
-        };
-
-        window.deleteHabit = function(id) {
-            appState.habits = appState.habits.filter(h => h.id !== id);
-            saveStateToCloud();
-        };
-
-        window.resetDailyHabits = function() {
-            const allDone = appState.habits.length > 0 && appState.habits.every(h => h.done);
-            if (allDone) {
-                appState.habitStreak = (appState.habitStreak || 0) + 1;
-                showToast(`สุดยอด! ทำครบทุกข้อ สะสม Streak เป็น ${appState.habitStreak} วันติดแล้ว`, 'success');
-            } else {
-                showToast('เริ่มวันใหม่เรียบร้อย รีเซ็ตภารกิจรายวันแล้ว', 'info');
-            }
-            appState.habits.forEach(h => h.done = false);
-            saveStateToCloud();
-        };
-
-        // Countdown Modal
-        window.openCountdownModal = function() {
-            const cds = appState.countdowns || [];
-            if (cds[0]) document.getElementById('cd-date-1').value = cds[0].date;
-            if (cds[1]) document.getElementById('cd-date-2').value = cds[1].date;
-            if (cds[2]) document.getElementById('cd-date-3').value = cds[2].date;
-            openModal('countdown-modal');
-        };
-
-        window.saveCountdowns = function(e) {
-            e.preventDefault();
-            appState.countdowns[0].date = document.getElementById('cd-date-1').value;
-            appState.countdowns[1].date = document.getElementById('cd-date-2').value;
-            appState.countdowns[2].date = document.getElementById('cd-date-3').value;
-            closeModal('countdown-modal');
-            saveStateToCloud();
-            showToast('อัปเดตวันที่เป้าหมายเรียบร้อย', 'success');
-        };
-
-        // Cashflow View & Modals
-        function renderCashflowView() {
-            const stats = computeFinancialStats();
-            document.getElementById('cf-total-income').textContent = formatTHB(stats.monthTotalIncome);
-            document.getElementById('cf-income-breakdown').textContent = `ประจำ ${formatTHB(stats.monthFixedIncome)} | งานเสริม ${formatTHB(stats.monthSideIncome)}`;
-
-            document.getElementById('cf-total-expense').textContent = formatTHB(stats.monthTotalExpense);
-            document.getElementById('cf-expense-breakdown').textContent = `กินอยู่ ${formatTHB(stats.monthLivingExp)} | น้ำมัน/รถ ${formatTHB(stats.monthSideCost)}`;
-
-            document.getElementById('cf-side-net').textContent = formatTHB(stats.sideHustleNet);
-            document.getElementById('cf-bkk-fund').textContent = `${formatTHB(stats.totalSavedToBkk)} / ${formatTHB(appState.bkkFundTarget)}`;
-            const bkkPct = Math.min(100, Math.round((stats.totalSavedToBkk / Math.max(1, appState.bkkFundTarget)) * 100));
-            document.getElementById('cf-bkk-bar').style.width = `${bkkPct}%`;
-
-            // Populate month filter
-            const filterSelect = document.getElementById('tx-month-filter');
-            const currentFilter = filterSelect.value;
-            const months = Object.keys(stats.monthlyMap).sort().reverse();
-            filterSelect.innerHTML = `<option value="all">ทุกเดือน (${appState.transactions.length} รายการ)</option>` +
-                months.map(m => `<option value="${m}" ${m === currentFilter ? 'selected' : ''}>เดือน ${m}</option>`).join('');
-
-            const selectedMonth = filterSelect.value;
-            const filteredTx = [...(appState.transactions || [])]
-                .filter(tx => selectedMonth === 'all' || (tx.date || '').startsWith(selectedMonth))
-                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-            const listEl = document.getElementById('transaction-list');
-            if (!filteredTx.length) {
-                listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">ยังไม่มีรายการบัญชี กดปุ่ม "บันทึกรายการใหม่" ด้านบนได้เลย</div>`;
-                return;
-            }
-
-            listEl.innerHTML = filteredTx.map(tx => {
-                const isInc = tx.type === 'income';
-                const isSav = tx.type === 'saving';
-                const badgeClass = isInc
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                    : isSav
-                        ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                        : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
-                const sign = isInc ? '+' : isSav ? 'ออม ' : '-';
-
-                return `
-                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHtml(tx.category)}</span>
-                                <span class="text-[11px] text-slate-400">${tx.date}</span>
-                            </div>
-                            ${tx.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-1 truncate">${escapeHtml(tx.note)}</p>` : ''}
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-sm font-bold ${isInc ? 'text-emerald-600 dark:text-emerald-400' : isSav ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}">
-                                ${sign}${formatTHB(tx.amount)}
-                            </span>
-                            <button onclick="deleteTransaction('${tx.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.updateTxCategoryOptions = function() {
-            const type = document.getElementById('tx-type').value;
-            const catSelect = document.getElementById('tx-category');
-            if (type === 'income') {
-                catSelect.innerHTML = `
-                    <option value="รายได้ประจำ (ร้านเหล้า/พาร์ทไทม์)">รายได้ประจำ (ร้านเหล้า/พาร์ทไทม์)</option>
-                    <option value="งานเสริม (ขับ Grab / เดลิเวอรี)">งานเสริม (ขับ Grab / เดลิเวอรี)</option>
-                    <option value="กำไรถอนจากพอร์ต Prop Firm">กำไรถอนจากพอร์ต Prop Firm</option>
-                    <option value="รายรับอื่นๆ">รายรับอื่นๆ</option>
-                `;
-            } else if (type === 'expense') {
-                catSelect.innerHTML = `
-                    <option value="รายจ่ายจำเป็นคงที่ (ที่พัก/อาหาร)">รายจ่ายจำเป็นคงที่ (ที่พัก/อาหาร)</option>
-                    <option value="ค่าน้ำมัน & ค่าซ่อมบำรุงรถ (ต้นทุนงาน)">ค่าน้ำมัน & ค่าซ่อมบำรุงรถ (ต้นทุนงาน)</option>
-                    <option value="ค่าสอบ Prop Firm / คอร์สเรียน / อุปกรณ์">ค่าสอบ Prop Firm / คอร์สเรียน / อุปกรณ์</option>
-                    <option value="รายจ่ายทั่วไปอื่นๆ">รายจ่ายทั่วไปอื่นๆ</option>
-                `;
-            } else {
-                catSelect.innerHTML = `
-                    <option value="ออมเข้ากองทุนสำรองย้ายเข้า กทม.">ออมเข้ากองทุนสำรองย้ายเข้า กทม.</option>
-                `;
-            }
-        };
-
-        window.openTransactionModal = function() {
-            document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
-            document.getElementById('tx-amount').value = '';
-            document.getElementById('tx-note').value = '';
-            updateTxCategoryOptions();
-            openModal('transaction-modal');
-        };
-
-        window.saveTransaction = function(e) {
-            e.preventDefault();
-            const tx = {
-                id: 'tx_' + Date.now(),
-                type: document.getElementById('tx-type').value,
-                date: document.getElementById('tx-date').value,
-                category: document.getElementById('tx-category').value,
-                amount: parseFloat(document.getElementById('tx-amount').value) || 0,
-                note: document.getElementById('tx-note').value.trim()
-            };
-            appState.transactions.push(tx);
-            closeModal('transaction-modal');
-            saveStateToCloud();
-            showToast('บันทึกรายการบัญชีเรียบร้อย', 'success');
-        };
-
-        window.deleteTransaction = function(id) {
-            appState.transactions = appState.transactions.filter(t => t.id !== id);
-            saveStateToCloud();
-            showToast('ลบรายการบัญชีแล้ว', 'info');
-        };
-
-        window.openBkkGoalModal = function() {
-            document.getElementById('bkk-base-input').value = appState.bkkFundBase || 0;
-            document.getElementById('bkk-target-input').value = appState.bkkFundTarget || 30000;
-            openModal('bkk-goal-modal');
-        };
-
-        window.saveBkkGoal = function(e) {
-            e.preventDefault();
-            appState.bkkFundBase = parseFloat(document.getElementById('bkk-base-input').value) || 0;
-            appState.bkkFundTarget = parseFloat(document.getElementById('bkk-target-input').value) || 30000;
-            closeModal('bkk-goal-modal');
-            saveStateToCloud();
-            showToast('อัปเดตเป้าหมายเงินสำรอง กทม. แล้ว', 'success');
-        };
-
-        // Trading & DCA View
-        function renderTradingView() {
-            const pf = appState.propFirm || {};
-            document.getElementById('prop-firm-name').textContent = pf.firm || 'FundingPips / FTMO';
-            document.getElementById('prop-stage-title').textContent = pf.stage || 'Demo';
-            document.getElementById('prop-account-size').textContent = pf.size || '$5,000';
-            document.getElementById('prop-winrate').textContent = (pf.winRate || 0) + '%';
-            document.getElementById('prop-drawdown').textContent = (pf.maxDD || 0) + '%';
-            document.getElementById('prop-total-payout').textContent = formatTHB(pf.totalPayout || 0);
-            document.getElementById('prop-rule-note').textContent = pf.note || '-';
-
-            const checks = appState.preTradeChecklist || [];
-            document.getElementById('pretrade-list').innerHTML = checks.map(c => `
-                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 cursor-pointer select-none">
-                    <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="togglePreTrade('${c.id}')" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
-                    <span class="text-xs ${c.checked ? 'text-emerald-700 dark:text-emerald-300 font-medium' : 'text-slate-600 dark:text-slate-300'}">${escapeHtml(c.text)}</span>
-                </label>
-            `).join('');
-
-            const allPassed = checks.length > 0 && checks.every(c => c.checked);
-            const verdict = document.getElementById('pretrade-verdict');
-            if (allPassed) {
-                verdict.textContent = "ผ่านเกณฑ์วินัยครบทั้ง 3 ข้อ: พร้อมเข้าเทรดตามแผนได้";
-                verdict.className = "p-2.5 rounded-xl text-xs font-semibold text-center bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300";
-            } else {
-                verdict.textContent = "ยังไม่ผ่านเกณฑ์ครบ 3 ข้อ: แนะนำให้ชะลอการกดออเดอร์หรือดูกราฟเฉยๆ";
-                verdict.className = "p-2.5 rounded-xl text-xs font-semibold text-center bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300";
-            }
-
-            // DCA Portfolio
-            const dca = appState.dcaPortfolio || { goal: 100000, totalCost: 0, currentValue: 0, history: [] };
-            document.getElementById('dca-goal-display').textContent = formatTHB(dca.goal);
-            document.getElementById('dca-total-cost').textContent = formatTHB(dca.totalCost);
-            document.getElementById('dca-current-val').textContent = formatTHB(dca.currentValue);
-
-            const pnlPct = dca.totalCost > 0 ? (((dca.currentValue - dca.totalCost) / dca.totalCost) * 100).toFixed(1) : "0.0";
-            const pnlEl = document.getElementById('dca-pnl-pct');
-            pnlEl.textContent = (Number(pnlPct) >= 0 ? '+' : '') + pnlPct + '%';
-            pnlEl.className = `text-sm sm:text-base font-bold mt-0.5 ${Number(pnlPct) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-
-            const histEl = document.getElementById('dca-history-list');
-            if (!dca.history || !dca.history.length) {
-                histEl.innerHTML = `<p class="text-xs text-slate-400 py-2">ยังไม่มีประวัติการเติม DCA กดปุ่ม "บันทึก DCA" ด้านบนเพื่อเริ่มต้น</p>`;
-            } else {
-                histEl.innerHTML = [...dca.history].reverse().map(item => `
-                    <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                        <div>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(item.asset)}</span>
-                            <span class="text-slate-400 ml-1.5">${item.date}</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">+${formatTHB(item.added)}</span>
-                            <span class="text-slate-400 ml-1">(รวม ${formatTHB(item.portfolioValue)})</span>
-                        </div>
-                    </div>
-                `).join('');
-            }
-        }
-
-        window.togglePreTrade = function(id) {
-            const item = appState.preTradeChecklist.find(c => c.id === id);
-            if (item) {
-                item.checked = !item.checked;
-                saveStateToCloud();
-            }
-        };
-
-        window.resetTradeChecklist = function() {
-            appState.preTradeChecklist.forEach(c => c.checked = false);
-            saveStateToCloud();
-        };
-
-        window.openPropModal = function() {
-            const pf = appState.propFirm || {};
-            document.getElementById('prop-in-firm').value = pf.firm || '';
-            document.getElementById('prop-in-size').value = pf.size || '';
-            document.getElementById('prop-in-stage').value = pf.stage || 'Demo & เก็บสถิติระบบเทรด';
-            document.getElementById('prop-in-winrate').value = pf.winRate || 0;
-            document.getElementById('prop-in-dd').value = pf.maxDD || 0;
-            document.getElementById('prop-in-payout').value = pf.totalPayout || 0;
-            document.getElementById('prop-in-note').value = pf.note || '';
-            openModal('prop-modal');
-        };
-
-        window.savePropData = function(e) {
-            e.preventDefault();
-            appState.propFirm = {
-                firm: document.getElementById('prop-in-firm').value.trim(),
-                size: document.getElementById('prop-in-size').value.trim(),
-                stage: document.getElementById('prop-in-stage').value,
-                winRate: parseFloat(document.getElementById('prop-in-winrate').value) || 0,
-                maxDD: parseFloat(document.getElementById('prop-in-dd').value) || 0,
-                totalPayout: parseFloat(document.getElementById('prop-in-payout').value) || 0,
-                note: document.getElementById('prop-in-note').value.trim()
-            };
-            closeModal('prop-modal');
-            saveStateToCloud();
-            showToast('อัปเดตข้อมูลพอร์ต Prop Firm แล้ว', 'success');
-        };
-
-        window.openDcaModal = function() {
-            const dca = appState.dcaPortfolio || { goal: 100000, totalCost: 0, currentValue: 0 };
-            document.getElementById('dca-in-asset').value = 'S&P500 / Global ETF';
-            document.getElementById('dca-in-add').value = 0;
-            document.getElementById('dca-in-val').value = dca.currentValue || 0;
-            document.getElementById('dca-in-goal').value = dca.goal || 100000;
-            openModal('dca-modal');
-        };
-
-        window.saveDcaEntry = function(e) {
-            e.preventDefault();
-            const asset = document.getElementById('dca-in-asset').value.trim();
-            const added = parseFloat(document.getElementById('dca-in-add').value) || 0;
-            const currentValue = parseFloat(document.getElementById('dca-in-val').value) || 0;
-            const goal = parseFloat(document.getElementById('dca-in-goal').value) || 100000;
-
-            if (!appState.dcaPortfolio) appState.dcaPortfolio = { goal: 100000, totalCost: 0, currentValue: 0, history: [] };
-            appState.dcaPortfolio.totalCost = (appState.dcaPortfolio.totalCost || 0) + added;
-            appState.dcaPortfolio.currentValue = currentValue;
-            appState.dcaPortfolio.goal = goal;
-            appState.dcaPortfolio.history.push({
-                date: new Date().toISOString().slice(0, 10),
-                asset,
-                added,
-                portfolioValue: currentValue
-            });
-
-            closeModal('dca-modal');
-            saveStateToCloud();
-            showToast('บันทึกพอร์ต DCA เรียบร้อย', 'success');
-        };
-
-        // Roadmap View & Milestones
-        window.setPhaseFilter = function(phase) {
-            currentPhaseFilter = phase;
-            document.querySelectorAll('.phase-tab').forEach(btn => {
-                btn.className = "phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition";
-            });
-            const activeTab = document.getElementById(`tab-${phase}`);
-            if (activeTab) {
-                activeTab.className = "phase-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition";
-            }
-            renderRoadmapView();
-            if (window.lucide) lucide.createIcons();
-        };
-
-        function renderRoadmapView() {
-            const container = document.getElementById('roadmap-container');
-            const phases = [
-                { id: "1", title: "Phase 1: ช่วงเรียนเทียบโอน มทร. (ปีที่ 1 – 2.5)", desc: "สร้างฐานทักษะ Financial Data, เก็บเงินสำรองเข้า กทม. และรักษาสุขภาพไม่ให้ล้าสะสม" },
-                { id: "2", title: "Phase 2: ย้ายเข้าทำงานสาย Data ที่กรุงเทพฯ (ปีที่ 3 – 4)", desc: "เก็บประสบการณ์ทำงานจริงในสายการเงิน เริ่ม DCA สม่ำเสมอ และสอบพอร์ต Prop Firm" },
-                { id: "3", title: "Phase 3: ก้าวสู่การทำงาน / เรียนต่อที่เกาหลีใต้ (ปีที่ 5+)", desc: "ต่อยอดโปรไฟล์สาย Data & ภาษา ยื่นสมัครงาน Tech หรือทุนเรียนต่อในเกาหลีใต้" }
-            ];
-
-            const visiblePhases = currentPhaseFilter === 'all' ? phases : phases.filter(p => p.id === currentPhaseFilter);
-
-            container.innerHTML = visiblePhases.map(ph => {
-                const items = (appState.milestones || []).filter(m => m.phase === ph.id);
-                const doneCount = items.filter(m => m.done).length;
-                const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
-
-                return `
-                    <div class="space-y-3">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${ph.title}</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">${ph.desc}</p>
-                            </div>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 self-start sm:self-auto">
-                                สำเร็จ ${doneCount}/${items.length} (${pct}%)
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            ${items.map(m => `
-                                <div class="p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${m.done ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-900/50' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'}">
-                                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 select-none">
-                                        <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone('${m.id}')" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
-                                        <div class="space-y-1">
-                                            <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(m.category)}</span>
-                                            <p class="text-xs sm:text-sm font-semibold ${m.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(m.title)}</p>
-                                            ${m.desc ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(m.desc)}</p>` : ''}
-                                        </div>
-                                    </label>
-                                    <div class="flex items-center gap-1 shrink-0">
-                                        <button onclick="openMilestoneModal('${m.id}')" class="p-1 text-slate-400 hover:text-indigo-500 transition" title="แก้ไข"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
-                                        <button onclick="deleteMilestone('${m.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition" title="ลบ"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.toggleMilestone = function(id) {
-            const ms = appState.milestones.find(m => m.id === id);
-            if (ms) {
-                ms.done = !ms.done;
-                saveStateToCloud();
-            }
-        };
-
-        window.openMilestoneModal = function(id = null) {
-            if (id) {
-                const ms = appState.milestones.find(m => m.id === id);
-                if (!ms) return;
-                document.getElementById('milestone-modal-title').textContent = 'แก้ไขเป้าหมาย';
-                document.getElementById('ms-id').value = ms.id;
-                document.getElementById('ms-phase').value = ms.phase;
-                document.getElementById('ms-category').value = ms.category;
-                document.getElementById('ms-title').value = ms.title;
-                document.getElementById('ms-desc').value = ms.desc || '';
-            } else {
-                document.getElementById('milestone-modal-title').textContent = 'เพิ่มเป้าหมายใหม่';
-                document.getElementById('ms-id').value = '';
-                document.getElementById('ms-phase').value = appState.currentPhase || '1';
-                document.getElementById('ms-category').value = 'Skill & Career';
-                document.getElementById('ms-title').value = '';
-                document.getElementById('ms-desc').value = '';
-            }
-            openModal('milestone-modal');
-        };
-
-        window.saveMilestone = function(e) {
-            e.preventDefault();
-            const id = document.getElementById('ms-id').value;
-            const data = {
-                phase: document.getElementById('ms-phase').value,
-                category: document.getElementById('ms-category').value,
-                title: document.getElementById('ms-title').value.trim(),
-                desc: document.getElementById('ms-desc').value.trim()
-            };
-
-            if (id) {
-                const idx = appState.milestones.findIndex(m => m.id === id);
-                if (idx !== -1) appState.milestones[idx] = { ...appState.milestones[idx], ...data };
-            } else {
-                appState.milestones.push({ id: 'm_' + Date.now(), ...data, done: false });
-            }
-            closeModal('milestone-modal');
-            saveStateToCloud();
-            showToast('บันทึกเป้าหมายเรียบร้อย', 'success');
-        };
-
-        window.deleteMilestone = function(id) {
-            appState.milestones = appState.milestones.filter(m => m.id !== id);
-            saveStateToCloud();
-            showToast('ลบเป้าหมายแล้ว', 'info');
-        };
-
-        // Charts Rendering
-        function renderCharts() {
-            const textColor = isDark ? '#94a3b8' : '#64748b';
-            const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
-            const stats = computeFinancialStats();
-
-            // 1. Dashboard Overview Chart
-            const dashCtx = document.getElementById('dashOverviewChart');
-            if (dashCtx && activeView === 'dashboard') {
-                if (charts.dash) charts.dash.destroy();
-                charts.dash = new Chart(dashCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: ['รายรับเดือนนี้', 'รายจ่ายเดือนนี้', 'คงเหลือสุทธิ', 'ทุนเข้า กทม.'],
-                        datasets: [{
-                            data: [stats.monthTotalIncome, stats.monthTotalExpense, Math.max(0, stats.monthNet), stats.totalSavedToBkk],
-                            backgroundColor: ['#10b981', '#f43f5e', '#6366f1', '#f59e0b'],
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } },
-                            y: { ticks: { color: textColor, font: { size: 10 } }, grid: { color: gridColor } }
-                        }
-                    }
-                });
-            }
-
-            // 2. Cashflow Monthly Chart
-            const cfCtx = document.getElementById('cashflowMonthlyChart');
-            if (cfCtx && activeView === 'cashflow') {
-                if (charts.cashflow) charts.cashflow.destroy();
-                const labels = Object.keys(stats.monthlyMap).sort().slice(-6);
-                charts.cashflow = new Chart(cfCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels.length ? labels : [stats.curMonth],
-                        datasets: [
-                            { label: 'รายรับ', data: labels.map(m => stats.monthlyMap[m].income), backgroundColor: '#10b981', borderRadius: 5 },
-                            { label: 'รายจ่าย', data: labels.map(m => stats.monthlyMap[m].expense), backgroundColor: '#f43f5e', borderRadius: 5 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } },
-                        scales: {
-                            x: { ticks: { color: textColor }, grid: { display: false } },
-                            y: { ticks: { color: textColor }, grid: { color: gridColor } }
-                        }
-                    }
-                });
-            }
-
-            // 3. DCA Growth Chart
-            const dcaCtx = document.getElementById('dcaGrowthChart');
-            if (dcaCtx && activeView === 'trading') {
-                if (charts.dca) charts.dca.destroy();
-                const hist = appState.dcaPortfolio?.history || [];
-                const labels = hist.length ? hist.map(h => h.date) : ['เริ่มต้น'];
-                const values = hist.length ? hist.map(h => h.portfolioValue) : [0];
-                charts.dca = new Chart(dcaCtx, {
-                    type: 'line',
-                    data: {
-                        labels,
-                        datasets: [{
-                            label: 'มูลค่าพอร์ต DCA (฿)',
-                            data: values,
-                            borderColor: '#f59e0b',
-                            backgroundColor: 'rgba(245, 158, 11, 0.15)',
-                            fill: true,
-                            tension: 0.3
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } },
-                        scales: {
-                            x: { ticks: { color: textColor }, grid: { display: false } },
-                            y: { ticks: { color: textColor }, grid: { color: gridColor } }
-                        }
-                    }
-                });
-            }
-        }
-
-        // Offline Exports & Imports
-        window.exportMarkdownReport = function() {
-            const stats = computeFinancialStats();
-            const md = `# 5-Year Life OS Report (${new Date().toLocaleDateString('th-TH')})\n\n` +
-                `- **เฟสปัจจุบัน:** Phase ${appState.currentPhase}\n` +
-                `- **เงินสำรองย้ายเข้า กทม.:** ${formatTHB(stats.totalSavedToBkk)} / ${formatTHB(appState.bkkFundTarget)}\n` +
-                `- **มูลค่าพอร์ต DCA:** ${formatTHB(appState.dcaPortfolio?.currentValue || 0)} (ต้นทุน ${formatTHB(appState.dcaPortfolio?.totalCost || 0)})\n` +
-                `- **Prop Firm:** ${appState.propFirm?.firm} (${appState.propFirm?.stage})\n\n` +
-                `## รายการเป้าหมายทั้งหมด\n` +
-                (appState.milestones || []).map(m => `- [${m.done ? 'x' : ' '}] **[Phase ${m.phase}]** ${m.title}`).join('\n');
-
-            downloadBlob(md, `life-roadmap-report-${new Date().toISOString().slice(0, 10)}.md`, 'text/markdown;charset=utf-8');
-        };
-
-        window.exportTransactionsCSV = function() {
-            const rows = [['Date', 'Type', 'Category', 'Amount', 'Note']];
-            (appState.transactions || []).forEach(tx => {
-                rows.push([tx.date, tx.type, `"${(tx.category || '').replace(/"/g, '""')}"`, tx.amount, `"${(tx.note || '').replace(/"/g, '""')}"`]);
-            });
-            const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
-            downloadBlob(csv, `cashflow-log-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8');
-        };
-
-        window.importJSON = function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                try {
-                    const parsed = JSON.parse(evt.target.result);
-                    appState = { ...structuredClone(DEFAULT_STATE), ...parsed };
-                    saveStateToCloud();
-                    closeModal('github-modal');
-                    showToast('นำเข้าข้อมูลจากไฟล์ JSON สำเร็จ!', 'success');
-                } catch (err) {
-                    showToast('ไฟล์ JSON ไม่ถูกต้อง', 'error');
-                }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        };
-
-        function downloadBlob(content, filename, type) {
-            const blob = new Blob([content], { type });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-        }
-
-        // Boot & Auto-Pull when returning to tab/app
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            renderAll();
-            if (isGhConfigured()) {
-                pullFromGithub(true);
-            } else {
-                updateSyncUI('idle', 'ยังไม่เชื่อม GitHub');
-            }
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && isGhConfigured() && !isPushingToGh) {
-                pullFromGithub(true);
-            }
-        });
-    </script>
+  </form>
+  <input type="file" id="file" accept="application/json" hidden>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY='lifeos5y_v3', GKEY='lifeos5y_gh';
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>'฿'+Math.round(n||0).toLocaleString('th-TH');
+const num=v=>Math.max(0,parseFloat(v)||0);
+const PH={1:'Phase 1: เรียนเทียบโอน (ปี 1–2.5)',2:'Phase 2: ทำงาน Data ที่ กทม. (ปี 3–4)',3:'Phase 3: ก้าวสู่เกาหลีใต้ (ปี 5+)'};
+const TYPE={income:'รายรับ',expense:'รายจ่าย',saving:'ออมเข้ากองทุนย้าย กทม.'};
+
+const defaults=()=>({updated:0,habitDay:today(),streak:0,
+  countdowns:[{id:'c1',label:'เรียนจบเทียบโอน',date:'2028-10-31'},{id:'c2',label:'ย้ายเข้าทำงาน กทม.',date:'2029-01-15'},{id:'c3',label:'สอบ IELTS / TOPIK',date:'2030-06-30'}],
+  habits:['พักผ่อนให้พอ ไม่นอนดึกเกินไป','ฝึก SQL / Python 30–45 นาที','ทบทวนภาษาอังกฤษ 20 นาที','จดรายรับ-รายจ่ายวันนี้'].map(text=>({id:uid(),text,done:false})),
+  tx:[],fund:{base:0,target:30000},dca:{goal:100000,cost:0,value:0},
+  ms:[[1,'ปรับตารางงานและเวลาพักให้สมดุล'],[1,'เชี่ยวชาญ SQL, Python (Pandas) และ Power BI / Tableau'],[1,'ทำโปรเจกต์วิเคราะห์ข้อมูลการเงิน 2–3 ชิ้นลงพอร์ต'],[1,'สะสมเงินสำรองย้ายเข้า กทม. ให้ครบ'],[1,'เรียนจบปริญญาตรี (เทียบโอน มทร.)'],
+      [2,'ได้งาน Data Analyst / Financial Data Analyst ใน กทม.'],[2,'DCA ลงทุนระยะยาวสม่ำเสมอทุกเดือน'],[2,'สอบภาษาอังกฤษ (TOEIC 750+ / IELTS 6.5+)'],
+      [3,'เตรียม TOPIK และหาเส้นทางทุน/งานที่เกาหลีใต้'],[3,'ยื่นสมัครงานหรือเรียนต่อที่เกาหลีใต้']].map(([phase,title])=>({id:uid(),phase,title,done:false}))});
+
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let S=load(), G=JSON.parse(store.get(GKEY)||'null')||{owner:'',repo:'',branch:'main',path:'data.json',token:''};
+let tab='today', sha=null, timer=null, syncing=false;
+
+function load(){try{return {...defaults(),...JSON.parse(store.get(KEY)||'{}')}}catch{return defaults()}}
+function rollDay(){
+  const t=today(); if(S.habitDay===t) return;
+  const y=ymd(new Date(Date.now()-864e5));
+  const all=S.habits.length&&S.habits.every(h=>h.done);
+  S.streak=(all&&S.habitDay===y)?S.streak+1:0;
+  S.habits.forEach(h=>h.done=false); S.habitDay=t;
+}
+function save(){S.updated=Date.now();store.set(KEY,JSON.stringify(S));render();queueSync()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- views ---------- */
+const daysLeft=d=>Math.ceil((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+function viewToday(){
+  const total=S.habits.length, done=S.habits.filter(h=>h.done).length, p=total?Math.round(done/total*100):0;
+  const next=S.countdowns.map(c=>({...c,n:daysLeft(c.date)})).filter(c=>c.n>=0).sort((a,b)=>a.n-b.n)[0];
+  const date=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'});
+  return `<section class="hero"><div class="ring" style="--p:${p}"><i></i><b>${p}%</b></div>
+  <div><div class="sub">${date}</div><span class="big">${total&&done===total?'ครบทุกภารกิจแล้ว เยี่ยมมาก':total?`เหลืออีก ${total-done} ภารกิจวันนี้`:'เพิ่มภารกิจแรกของวันนี้'}</span>
+  <div class="meta">ต่อเนื่อง ${S.streak} วัน${next?` · ${esc(next.label)} อีก ${next.n.toLocaleString('th-TH')} วัน`:''}</div></div></section>
+  <section><h2>ภารกิจวันนี้<span class="pill">${done}/${total}</span></h2>
+  ${S.habits.map(h=>`<div class="item"><label><input type="checkbox" ${h.done?'checked':''} data-chg="habit" data-id="${h.id}"><span class="${h.done?'done':''}">${esc(h.text)}</span></label><button class="x" data-act="delhabit" data-id="${h.id}" aria-label="ลบ">×</button></div>`).join('')||'<p class="empty">ยังไม่มีภารกิจ เพิ่มด้านล่างได้เลย</p>'}
+  <form class="row" data-form="habit"><input name="text" placeholder="เพิ่มภารกิจรายวัน" required><button class="btn">เพิ่ม</button></form>
+  <p class="note">เช็กลิสต์รีเซ็ตเองทุกวัน ถ้าเมื่อวานทำครบทุกข้อ streak จะเพิ่ม</p></section>
+  <section><h2>นับถอยหลัง</h2><div class="grid">${S.countdowns.map(c=>{const n=daysLeft(c.date),ok=!isNaN(n);
+    return `<div class="stat cd"><div class="row lbl"><input value="${esc(c.label)}" data-chg="cdlabel" data-id="${c.id}" aria-label="ชื่อเป้าหมาย" maxlength="60"><button class="x" data-act="delcd" data-id="${c.id}" aria-label="ลบเป้าหมายนี้">×</button></div><b>${!ok?'–':n>=0?n.toLocaleString('th-TH'):(-n).toLocaleString('th-TH')}</b><span>${!ok?'ยังไม่ตั้งวันที่':n>=0?'วันที่เหลือ':'วันที่ผ่านมาแล้ว'}</span>
+    <input type="date" value="${esc(c.date)}" data-chg="cd" data-id="${c.id}" aria-label="วันที่ ${esc(c.label)}"></div>`}).join('')}</div>
+  ${S.countdowns.length?'':'<p class="empty">ยังไม่มีเป้าหมาย เพิ่มวันสำคัญด้านล่างได้เลย</p>'}
+  <form class="row" data-form="cd"><input name="label" placeholder="ชื่อเป้าหมายใหม่ เช่น สอบ TOPIK" maxlength="60" required style="flex:2 1 180px"><input name="date" type="date" required><button class="btn">เพิ่ม</button></form></section>`;
+}
+function stats(){
+  const m=today().slice(0,7); let inc=0,exp=0,sav=0;
+  S.tx.forEach(t=>{const a=+t.amount||0; if(t.type==='saving')sav+=a; if(t.date.startsWith(m)){if(t.type==='income')inc+=a;if(t.type==='expense')exp+=a}});
+  return {inc,exp,fund:S.fund.base+sav};
+}
+const pct=(a,b)=>Math.min(100,Math.round(a/Math.max(1,b)*100));
+function viewMoney(){
+  const s=stats(), d=S.dca, pl=d.value-d.cost;
+  const list=[...S.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  return `<section><h2>สรุปเดือนนี้</h2><div class="grid">
+    <div class="stat"><span>รายรับ</span><b class="income">${baht(s.inc)}</b></div>
+    <div class="stat"><span>รายจ่าย</span><b class="expense">${baht(s.exp)}</b></div>
+    <div class="stat"><span>คงเหลือ</span><b>${baht(s.inc-s.exp)}</b></div></div></section>
+  <section><h2>เงินสำรองย้ายเข้า กทม.<span class="sub">${baht(s.fund)} / ${baht(S.fund.target)}</span></h2>
+    <div class="bar-t"><i style="width:${pct(s.fund,S.fund.target)}%"></i></div>
+    <div class="grid"><label class="sub">เงินตั้งต้น<input type="number" min="0" value="${S.fund.base}" data-chg="fundbase"></label><label class="sub">เป้าหมาย<input type="number" min="1" value="${S.fund.target}" data-chg="fundtarget"></label></div></section>
+  <section><h2>บันทึกรายการ</h2>
+    <form class="row" data-form="tx" style="margin-top:0"><select name="type">${Object.entries(TYPE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+    <input name="amount" type="number" min="1" step="any" placeholder="จำนวนเงิน" required><input name="note" placeholder="หมายเหตุ"><input name="date" type="date" value="${today()}" required><button class="btn">บันทึก</button></form>
+    <div style="margin-top:10px">${list.map(t=>`<div class="item"><i class="tdot ${t.type}">${t.type==='income'?'+':t.type==='expense'?'−':'฿'}</i><div style="flex:1;min-width:0"><div>${esc(t.note)||TYPE[t.type]}</div><div class="sub">${t.date} · ${TYPE[t.type]}</div></div><span class="amt ${t.type}">${t.type==='expense'?'−':'+'}${baht(t.amount)}</span><button class="x" data-act="deltx" data-id="${t.id}" aria-label="ลบ">×</button></div>`).join('')||'<p class="empty">ยังไม่มีรายการ</p>'}</div></section>
+  <section><h2>พอร์ต DCA<span class="sub ${pl>=0?'income':'expense'}">${pl>=0?'+':'−'}${baht(Math.abs(pl))}${d.cost?` (${(pl/d.cost*100).toFixed(1)}%)`:''}</span></h2>
+    <div class="bar-t"><i style="width:${pct(d.value,d.goal)}%"></i></div>
+    <div class="grid"><label class="sub">เงินลงทุนสะสม<input type="number" min="0" value="${d.cost}" data-chg="dca" data-k="cost"></label>
+    <label class="sub">มูลค่าปัจจุบัน<input type="number" min="0" value="${d.value}" data-chg="dca" data-k="value"></label>
+    <label class="sub">เป้าหมาย<input type="number" min="1" value="${d.goal}" data-chg="dca" data-k="goal"></label></div></section>`;
+}
+function viewPlan(){
+  const all=S.ms, p=pct(all.filter(m=>m.done).length,all.length);
+  return `<section><h2>ภาพรวม<span class="sub">${p}%</span></h2><div class="bar-t"><i style="width:${p}%"></i></div></section>`+
+  [1,2,3].map(n=>{const it=all.filter(m=>m.phase==n),dn=it.filter(m=>m.done).length;
+    return `<section><h2>${PH[n]}<span class="sub">${dn}/${it.length}</span></h2>${it.map(m=>`<div class="item"><label><input type="checkbox" ${m.done?'checked':''} data-chg="ms" data-id="${m.id}"><span class="${m.done?'done':''}">${esc(m.title)}</span></label><button class="x" data-act="delms" data-id="${m.id}" aria-label="ลบ">×</button></div>`).join('')||'<p class="empty">ยังไม่มีเป้าหมายในเฟสนี้</p>'}</section>`}).join('')+
+  `<section><h2>เพิ่มเป้าหมาย</h2><form class="row" data-form="ms" style="margin-top:0"><select name="phase">${[1,2,3].map(n=>`<option value="${n}">Phase ${n}</option>`).join('')}</select><input name="title" placeholder="ชื่อเป้าหมาย" required style="flex:3 1 200px"><button class="btn">เพิ่ม</button></form></section>`;
+}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  $('#app').innerHTML={today:viewToday,money:viewMoney,plan:viewPlan}[tab]();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-act]'); if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;return render()}
+  const id=t.dataset.id;
+  ({
+    delhabit:()=>{S.habits=S.habits.filter(x=>x.id!==id);save()},
+    deltx:()=>{if(confirm('ลบรายการนี้?')){S.tx=S.tx.filter(x=>x.id!==id);save()}},
+    delms:()=>{S.ms=S.ms.filter(x=>x.id!==id);save()},
+    delcd:()=>{const c=S.countdowns.find(x=>x.id===id);if(c&&confirm('ลบ "'+c.label+'"?')){S.countdowns=S.countdowns.filter(x=>x.id!==id);save()}},
+    gh:openGh, export:exportJson, import:()=>$('#file').click(),
+    clear:()=>{G={owner:'',repo:'',branch:'main',path:'data.json',token:''};store.set(GKEY,JSON.stringify(G));sha=null;setSync('','ข้อมูลในเครื่อง');fillGh();toast('ล้างค่า GitHub แล้ว')}
+  })[t.dataset.act]?.();
+});
+document.addEventListener('change',e=>{
+  const t=e.target, k=t.dataset.chg; if(!k)return; const id=t.dataset.id;
+  if(k==='cd'){const c=S.countdowns.find(x=>x.id===id);if(c&&t.value)c.date=t.value}
+  else if(k==='cdlabel'){const c=S.countdowns.find(x=>x.id===id);if(c&&t.value.trim())c.label=t.value.trim()}
+  else if(k==='habit'){const h=S.habits.find(x=>x.id===id);if(h)h.done=t.checked}
+  else if(k==='ms'){const m=S.ms.find(x=>x.id===id);if(m)m.done=t.checked}
+  else if(k==='fundbase')S.fund.base=num(t.value);
+  else if(k==='fundtarget')S.fund.target=num(t.value)||30000;
+  else if(k==='dca')S.dca[t.dataset.k]=num(t.value)||(t.dataset.k==='goal'?100000:0);
+  save();
+});
+document.addEventListener('submit',e=>{
+  const f=e.target, k=f.dataset.form; if(!k)return; e.preventDefault();
+  const v=Object.fromEntries(new FormData(f));
+  if(k==='habit')S.habits.push({id:uid(),text:v.text.trim(),done:false});
+  if(k==='cd')S.countdowns.push({id:uid(),label:v.label.trim(),date:v.date});
+  if(k==='ms')S.ms.push({id:uid(),phase:+v.phase,title:v.title.trim(),done:false});
+  if(k==='tx'){const a=num(v.amount);if(!a)return toast('กรอกจำนวนเงินให้ถูกต้อง');S.tx.push({id:uid(),type:v.type,amount:a,note:v.note.trim(),date:v.date})}
+  save(); toast('บันทึกแล้ว');
+});
+
+/* ---------- backup ---------- */
+function exportJson(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+  a.download=`life-os-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f)return;
+  try{const d=JSON.parse(await f.text()); if(!d||typeof d!=='object'||!Array.isArray(d.tx))throw 0;
+    S={...defaults(),...d}; save(); toast('นำเข้าข้อมูลแล้ว'); $('#dlg').close()}
+  catch{toast('ไฟล์ JSON ไม่ถูกต้อง')}
+});
+
+/* ---------- GitHub sync ---------- */
+const ghOn=()=>G.owner&&G.repo&&G.token&&G.path;
+const api=()=>`https://api.github.com/repos/${encodeURIComponent(G.owner)}/${encodeURIComponent(G.repo)}/contents/${G.path.split('/').map(encodeURIComponent).join('/')}`;
+const hdr=()=>({Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json'});
+const b64e=s=>{let b='';new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function setSync(cls,text){$('#dot').className='dot '+cls;$('#sync').textContent=text}
+function queueSync(){if(!ghOn())return;clearTimeout(timer);setSync('busy','รอบันทึก…');timer=setTimeout(sync,1500)}
+async function sync(){
+  if(!ghOn()||syncing){if(syncing)queueSync();return}
+  syncing=true; setSync('busy','กำลังซิงก์…');
+  try{
+    const r=await fetch(`${api()}?ref=${encodeURIComponent(G.branch||'main')}&t=${Date.now()}`,{headers:hdr()});
+    let remote=null; sha=null;
+    if(r.ok){const j=await r.json();sha=j.sha;remote=JSON.parse(b64d(j.content))}
+    else if(r.status!==404)throw new Error((await r.json().catch(()=>({}))).message||'HTTP '+r.status);
+    if(remote&&(remote.updated||0)>S.updated){          // remote newer → adopt
+      S={...defaults(),...remote};store.set(KEY,JSON.stringify(S));rollDay();render();toast('ดึงข้อมูลล่าสุดจาก GitHub แล้ว');
+    }else if(!remote||S.updated>(remote.updated||0)){    // local newer → push
+      const p=await fetch(api(),{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},
+        body:JSON.stringify({message:'Update Life OS data',content:b64e(JSON.stringify(S,null,2)),branch:G.branch||'main',...(sha?{sha}:{})})});
+      if(!p.ok)throw new Error((await p.json().catch(()=>({}))).message||'HTTP '+p.status);
+    }
+    setSync('ok','ซิงก์แล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}));
+  }catch(err){setSync('err','ซิงก์ไม่สำเร็จ');toast('GitHub: '+err.message)}
+  finally{syncing=false}
+}
+function fillGh(){const f=$('#ghform');['owner','repo','branch','path','token'].forEach(k=>f.elements[k].value=G[k]||'')}
+function openGh(){fillGh();$('#dlg').showModal()}
+$('#ghform').addEventListener('submit',e=>{
+  if(e.submitter?.value!=='save')return;
+  const f=e.target.elements;
+  G={owner:f.owner.value.trim(),repo:f.repo.value.trim(),branch:f.branch.value.trim()||'main',path:f.path.value.trim()||'data.json',token:f.token.value.trim()};
+  store.set(GKEY,JSON.stringify(G)); sync();
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){rollDay();render();if(ghOn())sync()}});
+
+/* ---------- boot ---------- */
+rollDay(); store.set(KEY,JSON.stringify(S)); render();
+if(ghOn())sync();
+</script>
 </body>
 </html>
