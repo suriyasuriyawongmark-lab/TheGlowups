@@ -69,7 +69,7 @@ form.row>*{flex:1 1 130px}form.row>.btn{flex:0 0 auto}
 .chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
 .dot.ok{background:var(--ok)}.dot.err{background:var(--bad)}.dot.busy{background:var(--warn)}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+dialog{max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(5,15,12,.55)}
 dialog label{display:block;font-size:12px;color:var(--mute);margin-top:10px}
 dialog label input{margin-top:4px}
@@ -101,19 +101,19 @@ section label.sub input{margin-top:4px}
 <main id="app"></main>
 
 <dialog id="dlg">
-  <form method="dialog" id="ghform">
-    <h2>ซิงก์ GitHub &amp; สำรองข้อมูล</h2>
+  <form id="ghform">
+    <h2>ซิงก์ GitHub &amp; สำรองข้อมูล<button type="button" class="x" data-act="closegh" aria-label="ปิด">×</button></h2>
     <label>Owner<input name="owner" autocomplete="off"></label>
     <label>Repository<input name="repo" autocomplete="off"></label>
     <div class="row"><label style="flex:1">Branch<input name="branch"></label><label style="flex:1">ไฟล์<input name="path"></label></div>
     <label>Personal access token (สิทธิ์ Contents: read &amp; write)<input name="token" type="password" autocomplete="off"></label>
     <p class="note">Token เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ควรใช้ fine-grained token ที่เข้าถึงเฉพาะ repo นี้ และใช้ repo แบบ private เพราะไฟล์ข้อมูลจะอยู่ใน repo</p>
     <div class="row" style="margin-top:14px;flex-wrap:wrap">
-      <button class="btn" value="save">บันทึกและซิงก์</button>
+      <button class="btn" type="submit">บันทึกและซิงก์</button>
       <button class="btn ghost" type="button" data-act="export">ดาวน์โหลด JSON</button>
       <button class="btn ghost" type="button" data-act="import">นำเข้า JSON</button>
       <button class="btn ghost" type="button" data-act="clear">ล้างค่า GitHub</button>
-      <button class="btn ghost" value="cancel" style="margin-left:auto">ปิด</button>
+      <button class="btn ghost" type="button" data-act="closegh" style="margin-left:auto">ปิด</button>
     </div>
   </form>
   <input type="file" id="file" accept="application/json" hidden>
@@ -222,7 +222,7 @@ document.addEventListener('click',e=>{
     deltx:()=>{if(confirm('ลบรายการนี้?')){S.tx=S.tx.filter(x=>x.id!==id);save()}},
     delms:()=>{S.ms=S.ms.filter(x=>x.id!==id);save()},
     delcd:()=>{const c=S.countdowns.find(x=>x.id===id);if(c&&confirm('ลบ "'+c.label+'"?')){S.countdowns=S.countdowns.filter(x=>x.id!==id);save()}},
-    gh:openGh, export:exportJson, import:()=>$('#file').click(),
+    gh:openGh, closegh:()=>$('#dlg').close(), export:exportJson, import:()=>$('#file').click(),
     clear:()=>{G={owner:'',repo:'',branch:'main',path:'data.json',token:''};store.set(GKEY,JSON.stringify(G));sha=null;setSync('','ข้อมูลในเครื่อง');fillGh();toast('ล้างค่า GitHub แล้ว')}
   })[t.dataset.act]?.();
 });
@@ -288,11 +288,12 @@ async function sync(){
 }
 function fillGh(){const f=$('#ghform');['owner','repo','branch','path','token'].forEach(k=>f.elements[k].value=G[k]||'')}
 function openGh(){fillGh();$('#dlg').showModal()}
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#ghform').addEventListener('submit',e=>{
-  if(e.submitter?.value!=='save')return;
+  e.preventDefault();
   const f=e.target.elements;
   G={owner:f.owner.value.trim(),repo:f.repo.value.trim(),branch:f.branch.value.trim()||'main',path:f.path.value.trim()||'data.json',token:f.token.value.trim()};
-  store.set(GKEY,JSON.stringify(G)); sync();
+  store.set(GKEY,JSON.stringify(G)); $('#dlg').close(); sync();
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){rollDay();render();if(ghOn())sync()}});
 
